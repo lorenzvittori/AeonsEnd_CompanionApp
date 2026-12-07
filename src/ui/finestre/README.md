@@ -20,7 +20,7 @@ Ogni finestra con stile ha il suo `.css` accanto.
   scarta gli identificativi non più validi); aperto dal setup della partita, la scelta vale solo per quell'apertura.
   Mercato: una riga di filtri (lente con campo di ricerca sovrapposto per nome, ID o effetto; box Meccaniche, Costo con menu
   a selezione multipla, Azzera/Applica, in sovrapposizione; stella = solo preferite), chip dei filtri attivi con la X; caroselli per
-  costo (carta al 47%) o griglia (un costo solo); sotto ogni carta il box e le meccaniche come tag (`ui/colori-meccaniche.ts`), la
+  costo (carte al 56,4%, 20% più grandi) o griglia (un costo solo); sotto ogni carta il box e le meccaniche come tag (`ui/colori-meccaniche.ts`), la
   stella nell'angolo in alto a sinistra; zoom a tutto schermo; barra inferiore con le icone SVG della specifica. Preferiti: griglia
   delle carte con la stella (Mercato e Tesori), filtrabile per sezione, set, meccaniche, costo e ricerca. Tesori: filtri di
   ricerca, espansione e preferite; barra superiore delle categorie del livello (Gemme e Incantesimi al Livello 1, Gemme,

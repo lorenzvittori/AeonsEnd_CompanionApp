@@ -305,6 +305,8 @@
 }
 .biblioteca-track::-webkit-scrollbar { display: none; }
 .biblioteca-track > .biblioteca-item { flex: 0 0 47%; scroll-snap-align: start; }
+/* Mercato in vista ibrida: carte ingrandite del 20% rispetto alla misura base */
+.collection-screen.biblioteca .biblioteca-body.is-mercato .biblioteca-track > .biblioteca-item { flex-basis: 56.4%; }
 
 /* Griglia a due colonne (un costo scelto, e i Preferiti): le carte occupano tutta la colonna */
 .biblioteca-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }

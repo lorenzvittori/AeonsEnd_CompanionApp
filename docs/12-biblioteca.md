@@ -70,8 +70,9 @@ Le carte Supply, in tre categorie nella barra in basso: **Gemme**, **Reliquie**,
 - **Costo**: dalle fasce presenti; 8 e oltre stanno insieme in "8+".
 - **Chip dei filtri attivi** sotto la barra: ognuno si toglie con la sua X; "Azzera tutti" li toglie tutti **tranne il Box**, che si cambia solo dalla
   testata.
-- **Le carte** sono in caroselli orizzontali, uno per costo (in ordine crescente, dentro per nome); se scegli **un solo costo** diventano
-  una griglia a due colonne. Sotto ogni carta ci sono il box (e la mini espansione) e le meccaniche come tag colorati; la stella è nell'angolo.
+- **Le carte** sono in caroselli orizzontali, uno per costo (in ordine crescente, dentro per nome); nella vista ibrida ogni carta occupa il
+  56,4% della larghezza utile, il 20% in più rispetto alla misura base. Se scegli **un solo costo** diventano una griglia a due colonne.
+  Sotto ogni carta ci sono il box (e la mini espansione) e le meccaniche come tag colorati; la stella è nell'angolo.
   Toccando una carta si apre lo zoom a tutto schermo.
 
 ### Tesori

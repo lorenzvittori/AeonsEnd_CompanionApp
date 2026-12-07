@@ -658,6 +658,7 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
 
   function disegnaTutto(): void {
     correggiCategoriaTesori();
+    corpo.classList.toggle('is-mercato', stato.scheda === 'mercato');
     const tesori = stato.scheda === 'tesori';
     corpo.classList.toggle('is-tesori', tesori);
     corpo.classList.toggle('is-nemesi', stato.scheda === 'nemesi');
