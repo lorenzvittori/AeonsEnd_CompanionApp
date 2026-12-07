@@ -1,5 +1,5 @@
-/* configurazione.css: Nuova partita, fase 2 "Configurazione" (misure di riferimento 375x812): la schermata, i riquadri Box e Nemesi,
-   il dado, la riga delle esterne, l'avviso Carte insufficienti, il popup Nemesi casuale e la schermata Seleziona Nemesi.
+/* configurazione.css: Nuova partita, fase 2 "Configurazione" (misure di riferimento 375x812): la schermata, il pannello modalità,
+   i riquadri Box e Nemesi, il dado, la riga delle esterne, l'avviso Carte insufficienti, il popup Nemesi casuale e la schermata Seleziona Nemesi.
    Elementi creati da: configurazione*.ts. I pezzi riusabili (selettori, casella, ritratto, box nemesi, pulsanti) stanno in
    ui/componenti/flusso.css. Ordine: deve venire dopo biblioteca.css (il menu dei Box riusa le sue classi e qui si porta da
    "fisso" a "nella finestra") e dopo gestione-digitale.css. Si importa da src/stili/indice.ts. */
@@ -26,6 +26,26 @@
 .configurazione-basso .flusso-pulsante { flex: 1 1 auto; width: auto; min-width: 0; }
 /* Con una fase del flusso aperta il resto della pagina iniziale non si vede */
 .start-screen.is-fase2 .start-box, .start-screen.is-fase2 .menu-sfondo, .start-screen.is-fase2 .start-version { display: none; }
+
+/* --- Pannello della modalità: altezza fissa per non spostare le sezioni al cambio --- */
+.cfg-modalita-pannello {
+  position: relative; box-sizing: border-box; display: flex; flex-direction: column; height: 124px; margin-top: 4px;
+  padding: 8px 10px 7px 13px; overflow: hidden; background: var(--colore-menu-pannello); border: 1px solid var(--colore-menu-linea);
+  border-radius: 7px;
+}
+.cfg-modalita-pannello::before {
+  content: ''; position: absolute; inset: 8px auto 8px 0; width: 3px; border-radius: 0 2px 2px 0; background: var(--flusso-oro);
+}
+.cfg-modalita-titolo { flex: none; margin: 0; font: 600 12px/16px var(--ae-font-ui); color: var(--flusso-oro); }
+.cfg-modalita-descrizione {
+  flex: none; height: 28px; margin: 2px 0 0; font: italic 400 11px/14px var(--ae-font-ui); color: var(--flusso-testo-medio);
+}
+.cfg-modalita-separatore { flex: none; height: 1px; margin: 4px 0 3px; background: var(--flusso-linea); }
+.cfg-modalita-caratteristiche { display: flex; flex-direction: column; gap: 1px; margin: 0; padding: 0; list-style: none; }
+.cfg-modalita-caratteristica { display: flex; align-items: center; gap: 7px; height: 15px; font: 400 12px/15px var(--ae-font-ui); color: var(--flusso-testo-medio); }
+.cfg-modalita-icona { flex: none; width: 12px; text-align: center; font: 700 12px/15px var(--ae-font-ui); }
+.cfg-modalita-caratteristica.is-inclusa .cfg-modalita-icona { color: var(--colore-verde-modalita); }
+.cfg-modalita-caratteristica.is-esclusa .cfg-modalita-icona { color: var(--colore-rosso-modalita); }
 
 /* --- Riquadri Box e Nemesi (variante C e A): 65 px, angoli 7 px, tutta la superficie cliccabile --- */
 .cfg-riquadro {

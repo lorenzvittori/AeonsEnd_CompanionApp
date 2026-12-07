@@ -23,8 +23,9 @@ flowchart LR
     F2 -.->|"scelte"| ST["Stato temporaneo<br/>stato/flusso-nuova-partita.ts"]
 ```
 
-Cosa si sceglie: **giocatori** (2, 3, 4), **modalità** (Standard o Expedition), **Box della partita** (di partenza gli ultimi usati che sono
-ancora in collezione, altrimenti tutta la collezione), **nemesi** (dall'elenco o a caso). La casella "Includi Nemesi esterne compatibili" aggiunge
+Cosa si sceglie: **giocatori** (2, 3, 4), **modalità** (Standard o Spedizione), **Box della partita** (di partenza gli ultimi usati che sono
+ancora in collezione, altrimenti tutta la collezione), **nemesi** (dall'elenco o a caso). Sotto il selettore della modalità compare un pannello
+descrittivo: mostra regole e carte previste per Standard o Spedizione e si aggiorna subito quando si cambia scelta. La casella "Includi Nemesi esterne compatibili" aggiunge
 le nemesi dei Box che non hai scelto, ma solo quelle che l'app sa gestire (con il lucchetto).
 
 ## Chi decide cosa: una sola funzione

@@ -65,7 +65,7 @@ aggancio di `ui/ridisegno.ts`) salvo i file di supporto della stessa schermata (
 - Dal Menu della copia (`apriMenuLaterale(shut)`) le voci che portano altrove chiudono prima la schermata. Prove: `tests/mazzo-turni-riga.test.ts`.
 
 ## Nuova partita, fase 2: Configurazione (`configurazione*.ts` + `configurazione.css`)
-- `configurazione.ts`: la schermata (`disegnaConfigurazione`): giocatori, modalità, Box della partita, Nemesi, Indietro e Continua. Si disegna la prima volta e poi si aggiorna (`aggiorna`).
+- `configurazione.ts`: la schermata (`disegnaConfigurazione`): giocatori, modalità (con pannello descrittivo dinamico), Box della partita, Nemesi, Indietro e Continua. Si disegna la prima volta e poi si aggiorna (`aggiorna`).
   Continua **si ferma qui** (salva solo gli ultimi Box): la fase 3 non c'è ancora. Indietro torna alla fase 1, la X al menu e azzera il flusso.
 - `configurazione-dati.ts`: dati e valutazione condivisi (`valutaEAllinea` chiama `valutaConfigurazione` di `regole/nuova-partita-vista.ts`: nessun'altra parte decide cosa è ammesso).
 - `configurazione-box.ts`: riquadro "Box della partita" e menu (`creaAlberoBox` della Biblioteca, in un contesto "Box della partita"; i filtri della collezione non cambiano).
