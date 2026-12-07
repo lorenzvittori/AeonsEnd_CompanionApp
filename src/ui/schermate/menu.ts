@@ -1,6 +1,6 @@
 // ui/schermate/menu.ts: la schermata del menu iniziale, nella pagina iniziale (#start): finestra "Partita in corso"
-// (Riprendi partita, cestino per eliminare la sola partita salvata), Nuova partita, Inserisci collezione, Opzioni,
-// Biblioteca, Modalità test; selettore della lingua in alto a sinistra; versione in alto a destra; messaggio d'errore
+// (Riprendi partita, cestino per eliminare la sola partita salvata), Nuova partita, Collezione, Opzioni, Biblioteca,
+// Modalità test; selettore della lingua in alto a sinistra; versione in alto a destra; messaggio d'errore
 // del caricamento.
 // Disegnata dal coordinatore (disegnaMenu, da setStartMode); "Nuova partita" e "Riprendi" usano gli agganci vaiA e
 // riprendiPartita.
@@ -76,12 +76,11 @@ export function startHomeActions(): HTMLElement {
   box.id = 'start-home';
   const fresh = button(T.newGame, 'primary', () => vaiA('gestione-digitale'));
   fresh.classList.add('ae-button--full', 'start-home-new');
-  // Collezione vuota: "Inserisci collezione" apre La mia collezione; "Nuova partita" è oscurato
-  const addCollection = button(T.addCollection, 'primary', () => openCollection(addCollection, () => {
+  const collection = button(T.collectionMenu, 'secondary', () => openCollection(collection, () => {
     const next = query(startHomeActions(), '.start-home-new', HTMLButtonElement);
     if (next && !next.disabled) next.focus({ preventScroll: true });
   }));
-  addCollection.classList.add('ae-button--full', 'start-home-collection');
+  collection.classList.add('ae-button--full', 'start-home-collection');
   const options = button(T.options, 'secondary', () => openOptions(options));
   options.classList.add('ae-button--full', 'start-home-options');
   // Biblioteca: a tutto schermo (ui/finestre/biblioteca.ts); il testo è in testi-it.ts / testi-en.ts
@@ -91,7 +90,7 @@ export function startHomeActions(): HTMLElement {
   // Modalità test: scenari che partono in un momento preciso della partita
   const test = button(T.testMenu, 'secondary', () => openTestScreen(test));
   test.classList.add('ae-button--full', 'start-home-test');
-  box.append(addCollection, fresh, options, library, test);
+  box.append(fresh, collection, options, library, test);
   startChoicePanel().after(box);
   return box;
 }
@@ -154,12 +153,10 @@ export function updateHomeCollection(): void {
   const box = document.getElementById('start-home');
   if (!box) return;
   const empty = !preferenze.collection || preferenze.collection.size === 0;
-  pageEl(box, '.start-home-collection', HTMLElement).hidden = !empty;
   const fresh = pageEl(box, '.start-home-new', HTMLButtonElement);
   fresh.disabled = empty;
   fresh.title = empty ? T.collectionEmptyHint : '';
-  // Con la collezione vuota il pulsante principale è "Inserisci collezione" (altrimenti principale solo senza partita
-  // salvata, come in setStartMode)
+  // Con la collezione vuota, "Nuova partita" resta disattivata e il fuoco va a "Collezione".
   const primary = !empty && !readSave();
   fresh.classList.toggle('ae-button--primary', primary);
   fresh.classList.toggle('ae-button--secondary', !primary);
@@ -173,7 +170,7 @@ export function showStartError(text: string, withRetry: boolean): void {
 
 // Disegno del menu iniziale (isHome) o sua chiusura (pagina Nuova partita): la finestra "Partita in corso" (saved: la
 // partita salvata, o null) e i pulsanti del menu. Restituisce dove va il fuoco nel menu: Riprendi partita, Nuova partita
-// o, con la collezione vuota, "Inserisci collezione"
+// o, con la collezione vuota, "Collezione"
 export function disegnaMenu(saved: SalvataggioValido | null, isHome: boolean): HTMLElement | null {
   const panel = startChoicePanel();
   const home = startHomeActions();

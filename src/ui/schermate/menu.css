@@ -63,8 +63,7 @@
 @media (min-width: 768px) {
   .start-box { width: min(100% - 64px, 560px); }
 }
-/* Menu iniziale con la collezione vuota: "Inserisci collezione" e "Nuova partita" oscurato */
-.start-home-collection[hidden] { display: none; }
+/* Con la collezione vuota, "Nuova partita" è disattivata e "Collezione" resta disponibile */
 .start-home-new:disabled { opacity: .4; cursor: not-allowed; }
 /* Inizia partita: la pagina iniziale esce a sinistra, il turno giocatori entra da destra */
 .start-screen.is-sliding-out { animation: ae-slide-out-left .38s ease-in-out forwards; }

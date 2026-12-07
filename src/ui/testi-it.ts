@@ -123,7 +123,7 @@ export const I18N_IT = {
   deleteSaveText: 'La partita salvata verrà eliminata definitivamente.',
   deleteSaveButton: 'Elimina',
   deleteSaveAria: 'Elimina la partita salvata',
-  addCollection: 'Inserisci collezione',
+  collectionMenu: 'Collezione',
   collectionEmptyHint: 'Prima inserisci la tua collezione',
   nemesisMissingTitle: 'Nemesi non più presente in collezione',
   nemesisMissingText: (name: string, product: string) => `${name} (${product}) non è più nella tua collezione. Con Continua la rimetto nella collezione e riprendi la partita.`,

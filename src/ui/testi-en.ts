@@ -127,7 +127,7 @@ export const I18N_EN: Testi = {
   deleteSaveText: 'The saved game will be permanently deleted.',
   deleteSaveButton: 'Delete',
   deleteSaveAria: 'Delete the saved game',
-  addCollection: 'Add collection',
+  collectionMenu: 'Collection',
   collectionEmptyHint: 'First add your collection',
   nemesisMissingTitle: 'Nemesis no longer in collection',
   nemesisMissingText: (name: string, product: string) => `${name} (${product}) is no longer in your collection. Tap Continue to add it back and resume the game.`,

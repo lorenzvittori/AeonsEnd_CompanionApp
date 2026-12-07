@@ -27,7 +27,7 @@ const COLLEZIONE_COMPLETA = ['js', '__c.collezioneCompleta()'];
 export const GIRO = [
   // --- Pagina iniziale ---
   { id: 'menu (senza collezione)', passi: [], anche: ['orizz', 'ridotto'] },
-  { id: 'menu (collezione completa)', passi: [COLLEZIONE_COMPLETA], foto: 'menu-iniziale', atteso: ['newGame', 'options', 'testMenu', ['assente', '#start-choice']],
+  { id: 'menu (collezione completa)', passi: [COLLEZIONE_COMPLETA], foto: 'menu-iniziale', atteso: ['newGame', 'collectionMenu', 'options', 'testMenu', ['assente', '#start-choice']],
     forza: [['.start-home-new', ['hover']], ['.start-home-new', ['active']], ['.start-home-new', ['focus-visible']], ['.start-home-options', ['hover']]] },
   { id: 'opzioni', passi: [['clic', '.start-home-options']], anche: ['orizz'], foto: 'opzioni', atteso: ['options', 'myCollection', 'cardBack', 'background'] },
   { id: 'collezione', passi: [['js', 'app.openCollection()']], foto: 'la-mia-collezione', atteso: ['myCollection', 'collectionHint', 'collectionSave', 'selectAll'] },
@@ -141,7 +141,7 @@ export const FOTO_IN_PIU = [
     foto: 'modalita-test-regolazioni', atteso: ['regolazioniTitolo', 'regolazioniColori', 'regolazioniMisure', 'regolazioniRipristina', '.ae-phase-test'] },
   // Il menu iniziale con una partita salvata (si usa uno dei salvataggi di tools/confronto/salvataggi/)
   { id: 'menu con Riprendi partita', passi: [RIMETTI, ['salvataggio', 'main-v273-sito-pubblicato.json'], ['js', 'app.openStart()']],
-    foto: 'menu-iniziale-riprendi-partita', atteso: ['savedGameTitle', 'resumeGame', 'newGame', 'options', '.start-choice-info'] }
+    foto: 'menu-iniziale-riprendi-partita', atteso: ['savedGameTitle', 'resumeGame', 'newGame', 'collectionMenu', 'options', '.start-choice-info'] }
 ];
 
 // L'ordine dei file nella cartella degli screenshot (i nomi di `foto`); una foto che non c'è qui va in fondo, nell'ordine del giro
