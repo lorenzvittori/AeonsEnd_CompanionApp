@@ -2,6 +2,7 @@
 
 **Cosa trovi qui.** La Biblioteca è l'archivio di tutte le carte, a tutto schermo: si sfoglia, si filtra, si segnano i preferiti. Qui si
 spiega cosa fa ogni sezione, da dove arrivano i dati, cosa l'app ricorda tra una visita e l'altra, e da dove si entra e dove si torna.
+In tutte le sezioni, anche nelle griglie e nei caroselli, le carte usano l'immagine completa WebP a qualità 90.
 
 ## A cosa serve
 

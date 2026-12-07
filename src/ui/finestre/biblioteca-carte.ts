@@ -11,7 +11,7 @@ import { coloreMeccanica } from '../colori-meccaniche.ts';
 import { bottoneStella } from './biblioteca-stella.ts';
 
 // Ciò che serve a mostrare una carta della Biblioteca (carta del Mercato o tesoro): immagini, nome, box e meccaniche
-export type CartaBiblioteca = Pick<CartaSupply, 'name' | 'image' | 'thumb' | 'box' | 'miniExpansion' | 'mechanics'>;
+export type CartaBiblioteca = Pick<CartaSupply, 'name' | 'image' | 'box' | 'miniExpansion' | 'mechanics'>;
 
 export function messaggio(testo: string): HTMLElement {
   return el('p', 'biblioteca-message', testo);
@@ -20,13 +20,13 @@ export function messaggio(testo: string): HTMLElement {
 // Chi apre lo zoom di una carta: la carta, la sua chiave di preferita e il pulsante che riceve il fuoco alla chiusura
 export type ApriZoom = (carta: CartaBiblioteca, chiave: string, origine: HTMLElement) => void;
 
-// Un pulsante di carta: solo l'immagine (miniatura), niente nome né badge. La stella sta accanto, non dentro
+// Un pulsante di carta: immagine completa, niente nome né badge. La stella sta accanto, non dentro
 function bottoneCarta(carta: CartaBiblioteca, chiave: string, apriZoom: ApriZoom): HTMLButtonElement {
   const bottone = el('button', 'biblioteca-card');
   bottone.type = 'button';
   bottone.setAttribute('aria-label', carta.name);
   const img = el('img');
-  img.src = carta.thumb;
+  img.src = carta.image;
   img.alt = '';
   img.loading = 'lazy';
   img.decoding = 'async';

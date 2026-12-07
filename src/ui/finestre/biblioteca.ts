@@ -213,9 +213,9 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
     if (stato.scheda === 'preferiti') return base.filter(c => preferite().has(chiaveCarta(SEZIONE_MERCATO, c)));
     return base.filter(c => c.type === stato.preferenze.categoria);
   };
-  // Una carta generica come voce della Biblioteca: la miniatura e il box (nessuna meccanica nelle nemesi)
+  // Una carta generica come voce della Biblioteca: immagine completa e box (nessuna meccanica nelle nemesi)
   const cartaVoce = (c: Carta): CartaBiblioteca => ({
-    name: c.name, image: c.image, thumb: c.thumb ?? c.image, box: c.box ?? '', miniExpansion: c.miniExpansion, mechanics: c.mechanics
+    name: c.name, image: c.image, box: c.box ?? '', miniExpansion: c.miniExpansion, mechanics: c.mechanics
   });
 
   // Il box del filtro Sezione (solo nei Preferiti)
