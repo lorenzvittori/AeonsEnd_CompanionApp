@@ -1,14 +1,17 @@
-// ui/componenti/pesca-undo.ts: "Pesca carta" dal mazzo in alto (tocco sul mazzo, carta in cima in grande, Rimetti o
-// Scarta), Annulla sospeso dopo l'undo dal menu, conferma di "Esci dalla partita".
-// Livello 3 (ui/componenti/). Dipende da: stato/partita.ts (lettura, scartaCimaDelMazzo), ui/ base (testi, pagina, dom,
-// ridisegno), ui/componenti (componenti, dialoghi, testata, ripristino). Usato da: menu laterale, navigazione (Indietro,
-// Esc).
+// ui/componenti/pesca-undo.ts: il banco delle carte pescate dal mazzo nemesi, Annulla sospeso dopo l'undo dal menu e
+// conferma di "Esci dalla partita".
+// Livello 3 (ui/componenti/). Dipende da: stato/partita.ts (lettura e azioni), tipi/dati.ts, ui/ base (testi, pagina,
+// dom, ridisegno), ui/componenti (componenti, dialoghi, testata, ripristino). Usato da: menu laterale, navigazione,
+// testata.
 
 import { T } from '../testi.ts';
 import { cardArt, needsPairChoice } from './componenti.ts';
-import { button, dialogShell, modals, openModal, showToast } from './dialoghi.ts';
+import { button, dialogShell, modals, openModal } from './dialoghi.ts';
 import { dockDeck, flyToDiscard } from './testata.ts';
-import { partita, scartaCimaDelMazzo } from '../../stato/partita.ts';
+import { annullaInterazioneMazzoNemesi, confermaInterazioneMazzoNemesi, iniziaInterazioneMazzoNemesi,
+  mettiInGiocoDalBancoMazzoNemesi, partita, pescaNelBancoMazzoNemesi, rimettiDalBancoMazzoNemesi,
+  scartaDalBancoMazzoNemesi } from '../../stato/partita.ts';
+import type { Carta } from '../../tipi/dati.ts';
 import { ui } from '../pagina.ts';
 import { el } from '../dom.ts';
 import { richiediRidisegno } from '../ridisegno.ts';
@@ -42,9 +45,8 @@ export function closeUndoFloat(): void {
   undoFloat = null;
 }
 
-// Tocco sul mazzo in alto: sotto compare "Pesca carta" (un tocco fuori lo chiude). "Pesca carta" apre la carta in cima
-// al mazzo in grande con "Rimetti nel mazzo" (resta in cima, nessun cambiamento) e "Scarta" (va negli scarti, un passo
-// di undo). Se il mazzo è vuoto il pulsante è disattivato (gli scarti non si rimescolano qui).
+// Tocco sul mazzo in alto: sotto compare "Pesca carta" (un tocco fuori lo chiude). La finestra del banco raccoglie le
+// carte pescate e applica tutte le scelte come un solo passo di undo alla chiusura.
 export let deckPopover: HTMLDivElement | null = null;
 
 export function openDeckPopover(): void {
@@ -88,28 +90,112 @@ export function openExitConfirm(onExit: () => void): void {
 }
 
 export function openDeckDraw(): void {
-  const data = partita.deck[partita.deck.length - 1];
-  if (!data) return;
+  if (!partita.deck.length) return;
+  iniziaInterazioneMazzoNemesi();
   let close = () => {};
-  const putBack = () => { close(); showToast(T.cardPutBack(data.name)); };
-  const dialog = dialogShell(T.deckCardTitle, data.name, putBack, { displayTitle: false });
-  dialog.classList.add('ae-deck-draw');
-  const art = cardArt(data);
-  art.classList.add('ae-modal-art');
-  const footer = el('div', 'ae-modal-footer');
-  const discardBtnEl = button(T.discardDrawn, 'danger', () => {
-    const source = art.getBoundingClientRect().width ? art : null;
-    // La carta in cima va negli scarti (la finestra è aperta solo con il mazzo non vuoto)
-    scartaCimaDelMazzo();
-    // La carta vola dalla finestra alla pila degli scarti
-    if (source) flyToDiscard([source]);
-    close();
+  let closed = false;
+  let nextCardId = 0;
+  const cards: { id: number; data: Carta; node: HTMLDivElement; art: HTMLSpanElement }[] = [];
+  const discardFlights: (() => void)[] = [];
+  const dialog = dialogShell(T.deckCardTitle, '', () => close(), { displayTitle: false });
+  dialog.classList.add('ae-deck-batch');
+  const drawButton = button(T.drawCard, 'primary', drawOne);
+  drawButton.classList.add('ae-button--full');
+  const bank = el('div', 'ae-deck-batch-bank');
+  const cancelAllButton = button(T.cancelAllDeckDraws, 'secondary', cancelAll);
+  cancelAllButton.classList.add('ae-button--full');
+  const footer = el('div', 'ae-modal-footer ae-deck-batch-footer');
+  footer.appendChild(cancelAllButton);
+  dialog.append(drawButton, bank, footer);
+
+  const fitCards = () => {
+    const count = cards.length;
+    bank.style.gridTemplateColumns = `repeat(${Math.max(1, count)}, minmax(0, 1fr))`;
+    if (!count) return;
+    const gap = 8;
+    const maxHeight = Math.min(window.innerHeight * 0.34, 280);
+    const maxWidth = Math.min(maxHeight * 63 / 88, bank.clientWidth);
+    const width = Math.min(maxWidth / Math.sqrt(count), (bank.clientWidth - gap * (count - 1)) / count);
+    cards.forEach(card => {
+      card.art.style.width = width + 'px';
+      card.art.style.height = width * 88 / 63 + 'px';
+    });
+  };
+
+  function removeCard(id: number): void {
+    const index = cards.findIndex(card => card.id === id);
+    if (index < 0) return;
+    cards[index].node.remove();
+    cards.splice(index, 1);
+    fitCards();
+  }
+
+  function makeCard(data: Carta): void {
+    const node = el('div', 'ae-deck-batch-card');
+    const art = cardArt(data);
+    art.classList.add('ae-deck-batch-art');
+    node.setAttribute('aria-label', T.cardDrawn(data.name));
+    const actions = el('div', 'ae-deck-batch-actions');
+    const id = ++nextCardId;
+    const action = (label: string, variant: string, apply: () => void) => {
+      const b = button(label, variant, () => {
+        apply();
+        removeCard(id);
+        drawButton.disabled = partita.deck.length === 0;
+        richiediRidisegno();
+      });
+      b.classList.add('ae-deck-batch-action');
+      return b;
+    };
+    actions.append(
+      action(T.putBack, 'secondary', () => rimettiDalBancoMazzoNemesi(data)),
+      action(T.discardDrawn, 'danger', () => {
+        scartaDalBancoMazzoNemesi(data);
+        if (art.getBoundingClientRect().width) discardFlights.push(flyToDiscard([art]));
+      }),
+      action(T.putIntoPlay, 'primary', () => { mettiInGiocoDalBancoMazzoNemesi(data); })
+    );
+    node.append(art, actions);
+    bank.appendChild(node);
+    cards.push({ id, data, node, art });
+    fitCards();
+  }
+
+  function drawOne(): void {
+    const data = pescaNelBancoMazzoNemesi();
+    if (!data) {
+      drawButton.disabled = true;
+      return;
+    }
+    makeCard(data);
+    drawButton.disabled = partita.deck.length === 0;
     richiediRidisegno();
-    showToast(T.cardDiscarded(data.name));
+  }
+
+  function cancelAll(): void {
+    annullaInterazioneMazzoNemesi();
+    discardFlights.splice(0).forEach(cancel => cancel());
+    cards.splice(0);
+    bank.replaceChildren();
+    drawButton.disabled = partita.deck.length === 0;
+    fitCards();
+    richiediRidisegno();
+  }
+
+  const resize = () => fitCards();
+  window.addEventListener('resize', resize);
+  close = openModal(dialog, {
+    onCancel: () => close(),
+    initialFocus: drawButton,
+    onClosed: () => {
+      if (closed) return;
+      closed = true;
+      window.removeEventListener('resize', resize);
+      confermaInterazioneMazzoNemesi();
+      richiediRidisegno();
+    }
   });
-  footer.append(button(T.putBack, 'secondary', putBack), discardBtnEl);
-  dialog.append(art, footer);
-  close = openModal(dialog, { onCancel: putBack });
+  drawOne();
 }
 
 // Codice eseguito all'avvio, nell'ordine di sempre

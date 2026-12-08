@@ -58,6 +58,13 @@ function campiDaZero(): Partita {
 
 const stato: StatoPartita = { ...campiDaZero(), nextUid: 1, undoStack: [], testRun: null };
 
+interface InterazioneMazzoNemesi {
+  prima: Fotografia;
+  banco: Carta[];
+}
+
+let interazioneMazzoNemesi: InterazioneMazzoNemesi | null = null;
+
 // La partita in corso, in sola lettura (si cambia con le funzioni di questo modulo)
 export const partita: Readonly<StatoPartita> = stato;
 
@@ -399,6 +406,67 @@ export function salvaModifiche(drafts: ReadonlyMap<number, BozzaCarta>): VoceInG
 // Pesca a mano dal mazzo nemesi verso gli scarti (menu del mazzo)
 export function scartaCimaDelMazzo(): void {
   act(() => { const top = stato.deck.pop(); if (top) stato.discard.push(top); });
+}
+
+// La finestra del mazzo nemesi applica le scelte come un'unica azione: chiudendola, le carte rimaste nel banco
+// tornano coperte in cima; annullandola, si ripristina la fotografia iniziale senza aggiungere undo.
+export function iniziaInterazioneMazzoNemesi(): void {
+  if (interazioneMazzoNemesi) throw new Error('Interazione del mazzo nemesi già aperta');
+  interazioneMazzoNemesi = { prima: snapshot(), banco: [] };
+}
+
+function interazioneMazzoAperta(): InterazioneMazzoNemesi {
+  if (!interazioneMazzoNemesi) throw new Error('Interazione del mazzo nemesi non aperta');
+  return interazioneMazzoNemesi;
+}
+
+function togliDalBanco(data: Carta): InterazioneMazzoNemesi {
+  const sessione = interazioneMazzoAperta();
+  const i = sessione.banco.indexOf(data);
+  if (i < 0) throw new Error('Carta non presente nel banco del mazzo nemesi');
+  sessione.banco.splice(i, 1);
+  return sessione;
+}
+
+export function pescaNelBancoMazzoNemesi(): Carta | null {
+  const sessione = interazioneMazzoAperta();
+  const data = stato.deck.pop() || null;
+  if (data) sessione.banco.push(data);
+  return data;
+}
+
+export function rimettiDalBancoMazzoNemesi(data: Carta): void {
+  togliDalBanco(data);
+  stato.deck.push(data);
+}
+
+export function scartaDalBancoMazzoNemesi(data: Carta): void {
+  togliDalBanco(data);
+  stato.discard.push(data);
+}
+
+export function mettiInGiocoDalBancoMazzoNemesi(data: Carta): VoceInGioco {
+  togliDalBanco(data);
+  const entry = Nemesi.makeEntry(data, stato.nextUid++, stato.turn);
+  stato.queue.push(entry);
+  return entry;
+}
+
+export function annullaInterazioneMazzoNemesi(): void {
+  const sessione = interazioneMazzoAperta();
+  const ripristino = preparaRipristino(sessione.prima);
+  applicaRipristino(ripristino.game);
+  sessione.banco = [];
+}
+
+export function confermaInterazioneMazzoNemesi(): void {
+  const sessione = interazioneMazzoAperta();
+  sessione.banco.slice().reverse().forEach(data => stato.deck.push(data));
+  sessione.banco = [];
+  interazioneMazzoNemesi = null;
+  if (JSON.stringify(sessione.prima) === JSON.stringify(snapshot())) return;
+  pushUndo(sessione.prima);
+  save();
 }
 
 // Finestra del mazzo dei turni: ogni modifica si scrive subito, senza passo di undo (il passo è uno solo per tutta la

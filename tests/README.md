@@ -18,7 +18,7 @@ Importano direttamente i moduli di `src/` (al caricamento non toccano il DOM). P
 - `fine-turno-nemesi.test.ts`: la fine del turno nemesi da tutte le strade: un minion portato a 0 dalla scheda (appena pescato, o con altre carte da pescare) estrae o no la carta turno come `risolviCarta`.
 - `pesca-turno.test.ts`: "Fine turno" (giocatori e nemesi) lascia il turno da pescare, `pescaCartaTurno` lo pesca (undo a parte), a fine giro il mazzo dei turni si mescola, i punti vita tolti alla nemesi e dati a Gravehold vanno alle statistiche del giocatore.
 - `partita.test.ts`: `nuovaPartita()` dà sempre lo stesso stato, un'azione = un passo di undo, salvataggio → ripresa = stesso stato, Undo e ripresa al passo Pesca con carte in coda,
-  uscita dalla Modalità test (caso e orologio fissati, `localStorage` finto).
+  banco del mazzo nemesi (scarta, rimetti in ordine, metti in gioco, annulla tutto e undo unico), uscita dalla Modalità test (caso e orologio fissati, `localStorage` finto).
 - `partita-variante.test.ts`: `variantePartita()` nei vari momenti, in italiano e inglese; la funzione non cambia niente; `actionText` ("Effetto risolto · Fine turno" per un attacco appena pescato).
 - `navigazione.test.ts`: `schermataAttuale()` (compreso il mazzo dei turni) e cosa chiude Indietro con e senza finestre, senza la pagina.
 - `regolazioni.test.ts`: lettura pura del pannello Regolazioni e coerenza di `palette.css` (ogni ruolo punta a un colore base).

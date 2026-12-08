@@ -19,9 +19,10 @@ Livello 1: importa da `tipi/` e `regole/`, mai da `ui/`.
 `act`: fotografia per l'undo → modifica (le regole) → salvataggio → ridisegno (lo fa la schermata che ha chiamato l'azione,
 subito dopo, perché prima prepara le animazioni). **Un'azione = un passo di undo** (al massimo `UNDO_LIMIT` = 300). Azioni:
 `pescaCartaTurno`, `fineTurnoGiocatore`, `scegliGiocatoreCoppia`, `pescaCarta`, `risolviCarta`, `cambiaVita`,
-`cambiaVitaMinion`, `salvaModifiche`, `scartaCimaDelMazzo`. Eccezioni dichiarate: la schermata del mazzo dei turni
-(`applicaBozzaTurni` senza undo a ogni modifica, `aggiungiPassoUndo` un passo alla chiusura) e la fine della partita
-(`segnaFinePartita`: ora di fine, senza undo).
+`cambiaVitaMinion`, `salvaModifiche`, `scartaCimaDelMazzo`. Eccezioni dichiarate: l'interazione col mazzo nemesi
+(`iniziaInterazioneMazzoNemesi`, modifiche temporanee, `confermaInterazioneMazzoNemesi` un passo alla chiusura o
+`annullaInterazioneMazzoNemesi` senza undo), la schermata del mazzo dei turni (`applicaBozzaTurni` senza undo a ogni modifica,
+`aggiungiPassoUndo` un passo alla chiusura) e la fine della partita (`segnaFinePartita`: ora di fine, senza undo).
 `pescaCarta`, `risolviCarta` e `cambiaVitaMinion` (minion a 0 nel turno nemesi) chiudono il turno nemesi quando era l'ultima carta e,
 nello stesso passo di undo, chiamano `afterNemesisTurn`. Come `fineTurnoGiocatore` (`endPlayerTurn`), questa **chiude il turno** (`closeTurn`):
 il turno dopo è in attesa (`turnOrder.waiting`, a fine giro il mazzo dei turni si mescola) e la carta turno si pesca con un'azione a

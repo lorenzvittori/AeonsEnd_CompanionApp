@@ -168,6 +168,50 @@ describe('stato/partita.ts: la partita in corso', () => {
     expect(JSON.stringify(P.snapshot())).toBe(prima);
   });
 
+  it('il banco nemesi riordina, scarta e mette in gioco con un solo passo di undo', () => {
+    fissa(31);
+    nuovaPartitaDiProva('Maggoth', 2);
+    const prima = JSON.stringify(P.snapshot());
+    const undoPrima = partita.undoStack.length;
+    P.iniziaInterazioneMazzoNemesi();
+    const primaCarta = must(P.pescaNelBancoMazzoNemesi(), 'prima carta del banco');
+    const secondaCarta = must(P.pescaNelBancoMazzoNemesi(), 'seconda carta del banco');
+    const terzaCarta = must(P.pescaNelBancoMazzoNemesi(), 'terza carta del banco');
+    const quartaCarta = must(P.pescaNelBancoMazzoNemesi(), 'quarta carta del banco');
+    P.rimettiDalBancoMazzoNemesi(primaCarta);
+    P.rimettiDalBancoMazzoNemesi(secondaCarta);
+    P.scartaDalBancoMazzoNemesi(terzaCarta);
+    const inGioco = P.mettiInGiocoDalBancoMazzoNemesi(quartaCarta);
+    P.confermaInterazioneMazzoNemesi();
+
+    expect(partita.deck.slice(-2)).toEqual([primaCarta, secondaCarta]);
+    expect(partita.discard.at(-1)).toBe(terzaCarta);
+    expect(partita.queue.at(-1)).toEqual(inGioco);
+    expect(partita.undoStack).toHaveLength(undoPrima + 1);
+    const undo = must(P.togliPassoUndo(), 'fotografia iniziale del banco');
+    P.applicaRipristino(P.preparaRipristino(undo).game);
+    expect(JSON.stringify(P.snapshot())).toBe(prima);
+  });
+
+  it('annulla il banco senza undo e rimette in cima le carte rimaste quando si conferma', () => {
+    fissa(32);
+    nuovaPartitaDiProva('Maggoth', 2);
+    const prima = JSON.stringify(P.snapshot());
+    const top = partita.deck.at(-1);
+    const undoPrima = partita.undoStack.length;
+    P.iniziaInterazioneMazzoNemesi();
+    const carta = must(P.pescaNelBancoMazzoNemesi(), 'carta del banco');
+    P.scartaDalBancoMazzoNemesi(carta);
+    P.annullaInterazioneMazzoNemesi();
+    expect(JSON.stringify(P.snapshot())).toBe(prima);
+    expect(partita.undoStack).toHaveLength(undoPrima);
+
+    expect(P.pescaNelBancoMazzoNemesi()).toBe(top);
+    P.confermaInterazioneMazzoNemesi();
+    expect(JSON.stringify(P.snapshot())).toBe(prima);
+    expect(partita.undoStack).toHaveLength(undoPrima);
+  });
+
   it('ripresa al passo Pesca con carte in coda: la partita riparte da lì', () => {
     fissa(11);
     nuovaPartitaDiProva('Rageborne', 2);
