@@ -23,3 +23,4 @@ dist/
 
 # Screenshot dell'app per Figma e Stitch (npm run screenshot): le immagini non vanno su GitHub
 /screenshot/
+.env
