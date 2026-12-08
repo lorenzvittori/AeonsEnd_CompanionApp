@@ -4,7 +4,7 @@ Pezzi riusabili dell'interfaccia, o sempre presenti nella partita. Livello 3: im
 componenti. Ogni pezzo con stile ha il suo `.css` accanto (importato da `stili/indice.ts`).
 
 ## File
-- `flusso-casella.ts`, `flusso-selettori.ts`, `flusso-nemesi.ts` (fase 2): casella con spunta; intestazione di sezione, selettore dei giocatori (icone `players-N.svg`) e della modalità; ritratto, lucchetto, tag "Battaglia 5" e riquadro nemesi. Stili in `flusso.css`.
+- `flusso-casella.ts`, `flusso-selettori.ts`, `flusso-nemesi.ts` (fase 2): casella con spunta; intestazione di sezione, selettore dei giocatori (icone `players-N.svg`) e della modalità con descrizioni; ritratto, lucchetto, tag della battaglia e riquadro nemesi. Stili in `flusso.css`.
 - `flusso-testata.ts`, `flusso-titolo.ts`, `flusso-interruttore.ts`, `flusso-pulsante.ts`, `flusso-icone.ts` + `flusso.css`: i pezzi del flusso Nuova partita in tre fasi: testata con numero della fase, X e avanzamento a tre segmenti; titolo di fase con ornamento; interruttore (oggi solo acceso e bloccato, pronto per gli stati modificabili); pulsante principale in basso; le icone SVG approvate dal designer (non si ridisegnano e non si usa `vector-effect`).
 - `animazioni.ts`: `lockFor(ms)` (blocca i tocchi e ridisegna alla fine), `fastScrollTo` (scorrimenti animati del 50% più veloci,
   260ms, interrompibili), gesti (`trackDrag`), `buzz` (vibrazione Android), `shakeApp`, durate (`MORPH_MS`, `ENTER_MS`, `BG_SLIDE_MS`).
@@ -22,7 +22,7 @@ componenti. Ogni pezzo con stile ha il suo `.css` accanto (importato da `stili/i
 - `ripristino.ts`: `restore`/`undo` lato interfaccia (animazioni ferme, finestre chiuse, carta da mostrare, `chiudiCreaMazzo`).
 - `scarti.ts` + `.css`: la pila degli scarti `#discard` (dalla più recente, tocco = carta grande in sola lettura).
 - `sfondi.ts`: sfondo dell'app (ogni `battle-bg*.webp` di `public/Assets/ui/decor/`, elenco letto da `vite.config.ts`: `BACKGROUNDS`, senza nomi), sfondo del box di Gravehold (`GRAVEHOLD_BGS`: Città o Torre) e dorso delle carte
-  (29, `CARD_BACKS` in `ui/pagina.ts`, `setCardBack`): pulsanti con anteprima usati dal menu laterale e dalle Opzioni. Scelte nel browser, mai nell'undo.
+  (29, `CARD_BACKS` in `ui/pagina.ts`, `setCardBack`): pulsanti con anteprima usati dal menu laterale. Scelte nel browser, mai nell'undo.
 - `token-volo.ts`: le animazioni dei token (il potere da risolvere che pulsa e diventa grigio, i token della carta pescata che compaiono)
   su una copia del token messa sul `body`, sopra tutta la pagina (`avviaVolo`, `riallineaVoli`; fotogrammi in `componenti.css` e
   `schermate/turno-nemesi.css`): il carosello e la fascia piccola scorrono di lato e taglierebbero ciò che sborda.

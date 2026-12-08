@@ -9,6 +9,7 @@
   --sopra-moduli: clamp(14px, 4.7dvh, 38px);      /* spazio tra il sottotitolo e il primo modulo */
   --sopra-nota: clamp(16px, 5.4dvh, 44px);        /* spazio tra l'ultimo modulo e il separatore della nota */
   position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column; background: var(--flusso-fondo);
+  animation: ae-fade .2s ease-out;
 }
 .gestione-digitale[hidden] { display: none; }
 .gestione-digitale-contenuto {

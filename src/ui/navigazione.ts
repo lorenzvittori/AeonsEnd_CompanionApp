@@ -138,8 +138,46 @@ export function checkVictory(): void {
 //            partita); sotto, sempre, "Nuova partita" e "Opzioni" (La mia collezione).
 //   'gestione-digitale', 'configurazione' e 'preparazione': le fasi 1, 2 e 3 della Nuova partita in tre fasi.
 // focus: il fuoco va al pulsante principale della schermata
+let transizioneNuovaPartita: {
+  schermata: HTMLElement;
+  fine: (event: AnimationEvent) => void;
+  scadenza: ReturnType<typeof setTimeout>;
+} | null = null;
+
+function terminaTransizioneNuovaPartita(): void {
+  if (!transizioneNuovaPartita) return;
+  const { schermata, fine, scadenza } = transizioneNuovaPartita;
+  clearTimeout(scadenza);
+  schermata.removeEventListener('animationend', fine);
+  transizioneNuovaPartita = null;
+  startLayer.classList.remove('is-entering-new-game');
+}
+
 export function setStartMode(mode: string, focus?: boolean): void {
+  if (transizioneNuovaPartita) {
+    if (mode === 'gestione-digitale') return;
+    terminaTransizioneNuovaPartita();
+  }
   const saved = readSave();
+  if (mode === 'gestione-digitale' && paginaIniziale() === 'menu' && !startLayer.hidden) {
+    startLayer.classList.add('is-entering-new-game');
+    impostaInizio('gestione-digitale');
+    disegnaMenu(saved, true);
+    disegnaGestioneDigitale(true);
+    const schermata = need(startLayer.querySelector<HTMLElement>('#gestione-digitale'), '#gestione-digitale');
+    const completa = (): void => {
+      terminaTransizioneNuovaPartita();
+      setStartMode('gestione-digitale', focus);
+    };
+    const fine = (event: AnimationEvent): void => {
+      if (event.target !== schermata) return;
+      completa();
+    };
+    const scadenza = setTimeout(completa, 250);
+    transizioneNuovaPartita = { schermata, fine, scadenza };
+    schermata.addEventListener('animationend', fine);
+    return;
+  }
   impostaInizio(mode === 'gestione-digitale' ? 'gestione-digitale' : mode === 'configurazione' ? 'configurazione'
     : mode === 'preparazione' ? 'preparazione' : 'menu');
   const isHome = paginaIniziale() === 'menu';

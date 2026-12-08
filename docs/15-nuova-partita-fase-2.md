@@ -23,10 +23,9 @@ flowchart LR
     F2 -.->|"scelte"| ST["Stato temporaneo<br/>stato/flusso-nuova-partita.ts"]
 ```
 
-Cosa si sceglie: **giocatori** (2, 3, 4), **modalità** (Standard o Spedizione), **Box della partita** (di partenza gli ultimi usati che sono
-ancora in collezione, altrimenti tutta la collezione), **nemesi** (dall'elenco o a caso). Sotto il selettore della modalità compare un pannello
-descrittivo: mostra regole e carte previste per Standard o Spedizione e si aggiorna subito quando si cambia scelta. Le distanze interne sono
-esplicite e l'altezza del pannello segue il contenuto. La casella "Includi Nemesi esterne compatibili" aggiunge
+Si scelgono **giocatori** (2, 3, 4), **modalità** (Standard o Spedizione, entrambe con una descrizione), **Box della partita** (di partenza gli ultimi usati che sono
+ancora in collezione, altrimenti tutta la collezione), **nemesi** (dall'elenco o a caso). Ogni modalità mostra una breve descrizione nel selettore.
+Con quattro giocatori si può attivare o disattivare l'uso delle carte turno 1/2 e 3/4 (attivo di default). Nel menu dei Box si sceglie tra quelli della collezione, da cui arrivano maghi, carte mercato, tesori e nemesi. L'elenco delle nemesi è sempre raggruppato per Box e ogni nemesi mostra il tag della propria battaglia. La casella "Includi Nemesi esterne compatibili" aggiunge
 le nemesi dei Box che non hai scelto, ma solo quelle che l'app sa gestire (con il lucchetto).
 
 ## Chi decide cosa: una sola funzione
@@ -58,8 +57,7 @@ Passo per passo:
 4. Continua si accende solo con almeno un Box, una nemesi ammessa, la riga di `deck-setup.json` e nessuna carenza.
 
 Regole da ricordare: la **Battaglia 5** compare solo come etichetta (non si gioca e il dado non la estrae; nel popup la riga è visibile ma
-spenta). In **Standard** il dado estrae subito; in **Expedition** apre il popup. L'elenco è raggruppato per Box (Standard) oppure per battaglia
-e poi per prodotto (Expedition).
+spenta). In **Standard** il dado estrae subito; in **Spedizione** apre il popup. L'elenco resta raggruppato per Box in entrambe le modalità.
 
 ## Al dettaglio: i pezzi
 

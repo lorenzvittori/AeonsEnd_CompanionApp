@@ -1,6 +1,6 @@
 // ui/componenti/flusso-nemesi.ts: i pezzi della Nemesi nella Configurazione: il box dell'elenco (nome a sinistra, ritratto
 // originale a destra con la stessa sfumatura del menu), il ritratto (anche nel selettore), il lucchetto aperto delle nemesi
-// esterne e il tag "Battaglia 5". Il box non ripete wave, prodotto o battaglia: stanno già nelle intestazioni dei gruppi. Non
+// esterne e il tag della battaglia. Il box non ripete wave o prodotto: stanno già nelle intestazioni dei gruppi. Non
 // disegna immagini nuove: il ritratto è quello di nemesis-art.json (catalogo.nemesisArt), se la nemesi ce l'ha.
 // Livello 3 (ui/componenti/). Dipende da: ui/dom.ts, flusso-icone.ts. Usato da: ui/schermate/configurazione*.ts.
 import { el } from '../dom.ts';
@@ -24,16 +24,16 @@ export function creaLucchetto(etichetta: string): HTMLElement {
   return l;
 }
 
-// Tag informativo: non si tocca, non cambia battaglia, gruppo o dado
-export function creaTagBattaglia5(testo: string): HTMLElement {
-  return el('span', 'flusso-tag-battaglia5', testo);
+// Tag informativo: non si tocca e non cambia la battaglia o il dado
+export function creaTagBattaglia(testo: string): HTMLElement {
+  return el('span', 'flusso-tag-battaglia', testo);
 }
 
 export interface DatiBoxNemesi {
   nome: string;
   ritratto: string | null;
   esterna: boolean;
-  tagBattaglia5: string | null;     // il testo del tag, o null se non va mostrato
+  tagBattaglia: string | null;      // il testo del tag, o null se non va mostrato
   selezionata: boolean;
   etichettaLucchetto: string;
 }
@@ -49,7 +49,7 @@ export function creaBoxNemesi(d: DatiBoxNemesi, alClic: () => void): HTMLButtonE
   riga.appendChild(el('span', 'flusso-box-nemesi-nome', d.nome));
   if (d.esterna) riga.appendChild(creaLucchetto(d.etichettaLucchetto));
   testi.appendChild(riga);
-  if (d.tagBattaglia5) testi.appendChild(creaTagBattaglia5(d.tagBattaglia5));
+  if (d.tagBattaglia) testi.appendChild(creaTagBattaglia(d.tagBattaglia));
   box.append(testi, creaRitratto(d.ritratto));
   box.addEventListener('click', alClic);
   return box;

@@ -91,6 +91,7 @@
 }
 .start-home .ae-button--primary, .start-home .ae-button--secondary { color: var(--menu-testo); }
 .start-home .ae-button:hover:not(:disabled), .start-home .ae-button:active:not(:disabled) { filter: none; color: var(--menu-oro); }
+.start-screen.is-entering-new-game .start-home-new { color: var(--menu-oro); }
 .start-home { gap: 14px; }
 /* Riprendi partita: dorato, centrato, senza icona e senza box */
 .start-choice .start-choice-resume { width: 100%; min-height: 28px; color: var(--menu-oro); justify-content: center; text-align: center; }

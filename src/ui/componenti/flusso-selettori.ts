@@ -46,7 +46,8 @@ export function creaSelettoreGiocatori(valori: readonly number[], etichetta: (n:
 }
 
 // Modalità: due voci della stessa larghezza con una linea verticale in mezzo
-export function creaSelettoreModalita<V extends string>(voci: readonly { valore: V; testo: string }[], gruppo: string,
+export function creaSelettoreModalita<V extends string>(
+  voci: readonly { valore: V; testo: string; descrizione?: string }[], gruppo: string,
   alScelta: (v: V) => void): SelettoreFlusso<V> {
   const radice = el('div', 'flusso-modalita');
   radice.setAttribute('role', 'radiogroup');
@@ -57,6 +58,7 @@ export function creaSelettoreModalita<V extends string>(voci: readonly { valore:
     b.setAttribute('role', 'radio');
     b.dataset.valore = v.valore;
     b.appendChild(el('span', 'flusso-modalita-testo', v.testo));
+    if (v.descrizione) b.appendChild(el('span', 'flusso-modalita-descrizione', v.descrizione));
     b.addEventListener('click', () => alScelta(v.valore));
     return b;
   });

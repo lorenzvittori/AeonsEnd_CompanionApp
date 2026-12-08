@@ -1,14 +1,13 @@
 // ui/schermate/configurazione-elenco.ts: la schermata a tutto schermo "Seleziona Nemesi" della Configurazione: testata fissa con
 // titolo e X, la casella delle esterne (la stessa dello stato condiviso), la riga di legenda e l'elenco che scorre senza barra.
-// Niente ricerca, filtri, dado o indicatore delle fasi. Standard: gruppi per prodotto con il percorso completo ("4 · The New Age
-// · The Ancients"); Expedition: gruppi per battaglia (1-4) e, dentro, per prodotto. Le intestazioni dicono wave, prodotto e
-// battaglia, quindi i box non le ripetono. Toccare una nemesi la sceglie e torna alla Configurazione; la X torna senza cambiare
-// niente. Si apre come finestra della pila dei dialoghi (Indietro ed Esc la chiudono).
+// Niente ricerca, filtri, dado o indicatore delle fasi. Gruppi per prodotto con il percorso completo
+// ("4 · The New Age · The Ancients"); ogni box mostra anche il tag della sua battaglia. Toccare una nemesi la sceglie e torna
+// alla Configurazione; la X torna senza cambiare niente. Si apre come finestra della pila dei dialoghi (Indietro ed Esc la chiudono).
 // Livello 5 (ui/schermate/), file di supporto di configurazione.ts. Dipende da: regole/ (nemesi-ammesse, nuova-partita-vista),
 // stato/ (catalogo, flusso), ui/ base (dom, testi), ui/componenti/ (dialoghi, flusso-*), configurazione-dati.ts,
 // configurazione-esterne.ts. Usato da: configurazione-nemesi.ts.
-import { ordineBoxCatalogo, raggruppaNemesi } from '../../regole/nemesi-ammesse.ts';
-import { mostraTagBattaglia5, percorsoProdotto } from '../../regole/nuova-partita-vista.ts';
+import { battagliaPrincipale, ordineBoxCatalogo, raggruppaNemesi } from '../../regole/nemesi-ammesse.ts';
+import { percorsoProdotto } from '../../regole/nuova-partita-vista.ts';
 import type { NemesiAmmessa } from '../../tipi/nuova-partita.ts';
 import { catalogo } from '../../stato/catalogo.ts';
 import { configurazione } from '../../stato/flusso-nuova-partita.ts';
@@ -40,36 +39,32 @@ export function apriElencoNemesi(): void {
   const elenco = el('div', 'flusso-schermo-elenco');
   schermo.append(testata, esterne.radice, elenco);
 
-  const voce = (a: NemesiAmmessa): HTMLElement => creaBoxNemesi({
-    nome: a.nemesi.name,
-    ritratto: ritrattoDi(a.nemesi.name),
-    esterna: a.esterna,
-    tagBattaglia5: mostraTagBattaglia5(a.nemesi, configurazione.mode) ? T.battle(5) : null,
-    selezionata: a.nemesi.uid === configurazione.nemesiUid,
-    etichettaLucchetto: T.configExternalLock
-  }, () => {
-    configurazione.nemesiUid = a.nemesi.uid;
-    chiudi();
-    aggiornaConfigurazione();
-  });
+  const voce = (a: NemesiAmmessa): HTMLElement => {
+    const battaglia = battagliaPrincipale(a.nemesi);
+    return creaBoxNemesi({
+      nome: a.nemesi.name,
+      ritratto: ritrattoDi(a.nemesi.name),
+      esterna: a.esterna,
+      tagBattaglia: battaglia === null ? null : T.battle(battaglia),
+      selezionata: a.nemesi.uid === configurazione.nemesiUid,
+      etichettaLucchetto: T.configExternalLock
+    }, () => {
+      configurazione.nemesiUid = a.nemesi.uid;
+      chiudi();
+      aggiornaConfigurazione();
+    });
+  };
 
   function disegna(): void {
     const v = valutazioneAttuale();
     esterne.aggiorna(v);
     const ordine = ordineBoxCatalogo(Object.keys(catalogo.products));
-    const gruppi = v ? raggruppaNemesi(v.ammesse, configurazione.mode, ordine) : [];
+    const gruppi = v ? raggruppaNemesi(v.ammesse, 'standard', ordine) : [];
     const nodi: HTMLElement[] = [];
     gruppi.forEach(g => {
       const sezione = el('section', 'flusso-gruppo');
       if (g.tipo === 'box') {
         sezione.append(el('h3', 'flusso-gruppo-titolo', percorsoProdotto(g.box, catalogo.products)), ...g.voci.map(voce));
-      } else {
-        sezione.appendChild(el('h3', 'flusso-gruppo-titolo flusso-gruppo-titolo--battaglia', T.battle(g.battaglia)));
-        g.prodotti.forEach(p => {
-          const sotto = el('div', 'flusso-sottogruppo');
-          sotto.append(el('h4', 'flusso-sottogruppo-titolo', percorsoProdotto(p.box, catalogo.products)), ...p.voci.map(voce));
-          sezione.appendChild(sotto);
-        });
       }
       nodi.push(sezione);
     });

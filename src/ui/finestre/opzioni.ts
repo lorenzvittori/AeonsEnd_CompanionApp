@@ -1,31 +1,23 @@
-// ui/finestre/opzioni.ts: le Opzioni del menu iniziale (La mia collezione con il riepilogo, dorso, sfondo, carte turno
-// 1/2 e 3/4, lingua), la schermata La mia collezione e la finestra "nemesi non più nella collezione" della ripresa.
+// ui/finestre/opzioni.ts: le Opzioni del menu iniziale, la schermata La mia collezione e la finestra
+// "nemesi non più nella collezione" della ripresa.
 // Livello 4 (ui/finestre/). Dipende da: dati/collezione.ts, stato/ (partita, preferenze), ui/ base (testi, pagina, dom,
 // ridisegno: aggiornaInizio dopo il salvataggio della collezione), ui/componenti (dialoghi, sfondi). Usato da: schermate
 // menu iniziale, navigazione (ripresa).
 
-import { LINGUA, T } from '../testi.ts';
+import { T } from '../testi.ts';
 import { collectionCatalog, collectionWaveEnabled, isMiniCode, productName, saveCollection, waveLabel,
   waveOfNemesis } from '../../dati/collezione.ts';
 import { turnPairsOn } from '../../stato/partita.ts';
 import { button, dialogShell, openModal, showToast, updateInert } from '../componenti/dialoghi.ts';
 import type { CodiceProdotto, Nemesi } from '../../tipi/dati.ts';
-import { LINGUE, preferenze, setLingua, setTurnPairs } from '../../stato/preferenze.ts';
+import { preferenze, setTurnPairs } from '../../stato/preferenze.ts';
 import { startLayer } from '../pagina.ts';
-import { backgroundChoiceButton, cardBackChoiceButton } from '../componenti/sfondi.ts';
 import { el, icon, queryAll } from '../dom.ts';
 import { aggiornaInizio } from '../ridisegno.ts';
 
-export function collectionSummaryText(): string {
-  const owned = preferenze.collection;
-  if (!owned) throw new TypeError('collezione non ancora letta');
-  const waves = new Set([...owned].map(id => id.split('|')[0]));
-  return T.collectionSummary(waves.size, owned.size);
-}
-
-// Opzioni (dal menu iniziale): La mia collezione (con il riepilogo), Dorso delle carte, Sfondo, Carte turno 1/2 e 3/4
+// Opzioni (dal menu iniziale): personalizzazione; la collezione ha una voce dedicata nel menu iniziale
 export function openOptions(trigger?: HTMLElement | null): void {
-  const layer = el('div', 'collection-screen options-screen');
+  const layer = el('div', 'collection-screen options-screen menu-options-screen');
   layer.setAttribute('role', 'dialog');
   layer.setAttribute('aria-modal', 'true');
   layer.setAttribute('aria-label', T.options);
@@ -43,57 +35,25 @@ export function openOptions(trigger?: HTMLElement | null): void {
   x.addEventListener('click', close);
   head.append(el('h2', 'collection-title', T.options), x);
   const body = el('div', 'collection-body');
-  const item = el('button', 'options-item');
-  item.type = 'button';
-  const summary = el('span', 'options-item-note', collectionSummaryText());
-  item.append(el('span', 'options-item-label', T.myCollection), summary);
-  item.addEventListener('click', () => openCollection(item, () => { summary.textContent = collectionSummaryText(); }));
-  // Dorso delle carte: miniatura (piccola, a destra della scritta) e nome del dorso scelto; si tocca per la griglia di
-  // tutti i dorsi. Chiusa la griglia, la pagina iniziale resta coperta dalle Opzioni
-  const backItem = el('div', 'options-item options-item--row');
-  backItem.append(el('span', 'options-item-label', T.cardBack),
-    cardBackChoiceButton(() => { if (layer.isConnected) startLayer.inert = true; }, { compact: true }));
-  // Sfondo: anteprima e nome dello sfondo scelto; si tocca per le anteprime di tutti gli sfondi
-  const bgItem = el('div', 'options-item options-item--row');
-  bgItem.append(el('span', 'options-item-label', T.background),
-    backgroundChoiceButton(() => { if (layer.isConnected) startLayer.inert = true; }, { compact: true }));
-  // Carte turno 1/2 e 3/4 (wave 4): interruttore, attivo di default
-  const pairsItem = el('label', 'options-item options-item--row ae-switch-row options-switch');
+  const subsection = el('div', 'ae-side-section');
+  subsection.append(el('span', 'ae-side-section-title', T.menuCustomSection), el('span', 'ae-side-section-line'));
+  const pairsItem = el('label', 'ae-side-field ae-side-field--row ae-switch-row options-switch');
   const pairsInput = document.createElement('input');
   pairsInput.type = 'checkbox';
   pairsInput.setAttribute('role', 'switch');
   pairsInput.checked = turnPairsOn();
   pairsInput.addEventListener('change', () => setTurnPairs(pairsInput.checked));
-  const pairsSw = el('span', 'ae-switch');
-  pairsSw.setAttribute('aria-hidden', 'true');
   const pairsText = el('span', 'options-switch-text');
   pairsText.append(el('span', 'options-item-label', T.turnPairsOption), el('span', 'options-item-note', T.turnPairsHint));
+  const pairsSw = el('span', 'ae-switch');
+  pairsSw.setAttribute('aria-hidden', 'true');
   pairsItem.append(pairsText, pairsInput, pairsSw);
-  // Lingua: due scelte, la scritta della voce si legge in tutte e due le lingue. Sceglierne un'altra la salva e ricarica
-  // l'app (i testi si scelgono all'avvio); la partita in corso e l'undo stanno nel salvataggio e restano
-  const langItem = el('div', 'options-item options-item--row options-item--lang');
-  langItem.appendChild(el('span', 'options-item-label', T.language));
-  const langGroup = el('div', 'options-lang');
-  langGroup.setAttribute('role', 'group');
-  langGroup.setAttribute('aria-label', T.language);
-  LINGUE.forEach(code => {
-    const b = el('button', 'ae-button options-lang-btn ae-button--' + (code === LINGUA ? 'primary' : 'secondary'), T.languageNames[code]);
-    b.type = 'button';
-    b.setAttribute('aria-pressed', String(code === LINGUA));
-    b.addEventListener('click', () => {
-      if (code === LINGUA) return;
-      setLingua(code);
-      location.reload();
-    });
-    langGroup.appendChild(b);
-  });
-  langItem.appendChild(langGroup);
-  body.append(item, backItem, bgItem, pairsItem, langItem);
+  body.append(subsection, pairsItem);
   layer.append(head, body);
   layer.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
   document.body.appendChild(layer);
   startLayer.inert = true;
-  item.focus();
+  x.focus();
 }
 
 // Interruttore di una riga della collezione (ogni riga ne ha uno)

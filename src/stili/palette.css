@@ -81,12 +81,10 @@
   --colore-rosso-turno-chiaro: #e28389;  /* Rosso turno chiaro: scritta della nemesi nella barra dei turni */
   --colore-rosso-nemesi: #cc3e47;       /* Rosso nemesi: carta turno della nemesi nel mazzo dei turni */
   --colore-rosso-segno: #e25a63;        /* Rosso segno: segno di divieto e icona rossa */
-  --colore-rosso-modalita: #e47777;     /* Rosso modalità: X delle caratteristiche escluse */
 
   /* --- Verdi --- */
   --colore-verde: #59c98c;              /* Verde: cura */
   --colore-verde-chiaro: #8fd39a;       /* Verde chiaro: vita guadagnata */
-  --colore-verde-modalita: #79c995;     /* Verde modalità: spunta delle caratteristiche incluse */
 
   /* --- Colori dei giocatori --- */
   --colore-oliva: #86811d;              /* Oliva: giocatore 1 */

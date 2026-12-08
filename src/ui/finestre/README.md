@@ -7,7 +7,7 @@ Ogni finestra con stile ha il suo `.css` accanto.
 ## File
 - `menu-laterale.ts` + `.css`: il menu della partita (pannello all'80%; il blocco del mazzo Nemesi apre gli scarti; entra da destra, esce in `SIDE_MENU_OUT_MS` 0,22s, si chiude
   anche trascinandolo a destra: `swipeToClose`; il pulsante Menu diventa X: `menuCloseToggle`).
-- `opzioni.ts` + `.css`: Opzioni del menu iniziale, La mia collezione, finestra "nemesi non più in collezione" (`openMissingNemesis`).
+- `opzioni.ts` + `.css`: Opzioni del menu iniziale (stile del menu in partita, Personalizzazione), schermata La mia collezione e finestra "nemesi non più in collezione" (`openMissingNemesis`).
 - `biblioteca.ts` + `.css` + `biblioteca-icone.ts` (icone), `biblioteca-carte.ts` (carte e pannelli), `biblioteca-zoom.ts` (zoom),
   `biblioteca-filtri.ts` (box, menu e chip dei filtri), `biblioteca-box.ts` (albero del menu Box), `biblioteca-stella.ts` (stella dei preferiti), `biblioteca-preferiti.ts`
   (preferiti in `localStorage`, un solo posto), `biblioteca-dati.ts` (carte, meccaniche, categoria): la Biblioteca a tutto schermo
@@ -40,9 +40,9 @@ Ogni finestra con stile ha il suo `.css` accanto.
   primo toglie le modifiche non salvate); gli scarti si aprono dal blocco del mazzo Nemesi (nessuna voce a parte); *Statistiche in corso* (apre le Statistiche, aggancio `apriStatistiche`); *Nemesi uccisa* (apre la Vittoria); Sfondo, Dorso, Sfondo Gravehold (pulsanti con
   anteprima); *Esci dalla partita* (rosso, conferma "Uscire dalla partita?" con `openExitConfirm`; i pulsanti
   da tenere premuto usano `holdToConfirm`, `HOLD_EXIT_MS`). Nella Modalità test: "Ricomincia lo scenario", "Esci dal test".
-- **Opzioni:** La mia collezione (riepilogo wave · prodotti; un interruttore per wave con le sue mini espansioni, Seleziona/Deseleziona
-  tutto, vale solo con "Salva collezione"; per ora wave 1 e 4), Dorso, Sfondo, *Carte turno 1/2 e 3/4* (interruttore, attivo, vale dal
-  prossimo giro), *Lingua / Language* (sceglierne un'altra salva e ricarica l'app). Il menu iniziale mostra "Modalità test" in fondo.
+- **Opzioni:** menu con stile e intestazioni di sezione uguali al menu in partita; contiene solo Personalizzazione e l'interruttore
+  *Carte turno 1/2 e 3/4* (attivo di default, vale dal prossimo giro). La collezione si apre dal pulsante dedicato nel menu iniziale;
+  dorso e sfondo sono nel menu in partita. La lingua resta nel selettore in alto a sinistra del menu iniziale. Il menu mostra "Modalità test" in fondo.
 - **Scheda carta:** minion = vita in bozza (−5 −1 +1, senza tetti: oltre la vita massima il numero diventa dorato e compare un avviso, `hpOverMax`; il
   minimo è 0; i comandi sotto la carta grande restano con il +1 solo fino alla vita di inizio turno), potere = token e rimozione pagando il
   costo. Minion a vita variabile ("?"): "Imposta la vita" con −5 −1 +1 +5 da 0; `unsetHpClick` apre la scheda dal box "?".

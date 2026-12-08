@@ -29,18 +29,15 @@ export const GIRO = [
   { id: 'menu (senza collezione)', passi: [], anche: ['orizz', 'ridotto'] },
   { id: 'menu (collezione completa)', passi: [COLLEZIONE_COMPLETA], foto: 'menu-iniziale', atteso: ['newGame', 'collectionMenu', 'options', 'testMenu', ['assente', '#start-choice']],
     forza: [['.start-home-new', ['hover']], ['.start-home-new', ['active']], ['.start-home-new', ['focus-visible']], ['.start-home-options', ['hover']]] },
-  { id: 'opzioni', passi: [['clic', '.start-home-options']], anche: ['orizz'], foto: 'opzioni', atteso: ['options', 'myCollection', 'cardBack', 'background'] },
+  { id: 'opzioni', passi: [['clic', '.start-home-options']], anche: ['orizz'], foto: 'opzioni', atteso: ['options', 'menuCustomSection', 'turnPairsOption', 'turnPairsHint'] },
   { id: 'collezione', passi: [['js', 'app.openCollection()']], foto: 'la-mia-collezione', atteso: ['myCollection', 'collectionHint', 'collectionSave', 'selectAll'] },
   { id: 'schermata Test', passi: [INDIETRO, INDIETRO, ['js', 'app.openTestScreen()']], foto: 'modalita-test-scenari', test: true, atteso: ['testTitle', 'testHint'] },
   { id: 'menu dopo la chiusura', passi: [['js', 'app.closeTestScreen()']] },
   // --- Nuova partita: le tre fasi (Gestione digitale, Configurazione, Preparazione) ---
   { id: 'Nuova partita: Gestione digitale', passi: [['clic', '.start-home-new']], anche: ['orizz', 'ridotto'], foto: 'nuova-partita-gestione-digitale', atteso: ['digitalTitle'],
     forza: [['#gestione-digitale-continua', ['hover']], ['#gestione-digitale-continua', ['active']], ['#gestione-digitale-continua', ['focus-visible']]] },
-  { id: 'Nuova partita: Configurazione', passi: [['clic', '#gestione-digitale-continua']], anche: ['orizz', 'ridotto'], foto: 'nuova-partita-configurazione',
-    atteso: ['configPlayers', 'configMode', 'configModePanelTitleExpedition', 'configModePanelDescriptionExpedition', 'configModeFeatureBasicNemesis', 'configModeFeatureUpgradedNemesis', 'configModeFeatureTreasures'] },
-  { id: 'Nuova partita: Configurazione, modalità Standard', passi: [['clic', '.flusso-modalita-voce[data-valore="standard"]']] },
-  { id: 'Nuova partita: Configurazione, modalità Spedizione', passi: [['clic', '.flusso-modalita-voce[data-valore="expedition"]']] },
-  { id: 'Nuova partita: Configurazione con Maggoth, 4 giocatori', anche: ['orizz'], foto: 'nuova-partita-maggoth-4-giocatori', atteso: ['configPlayers'], passi: [
+  { id: 'Nuova partita: Configurazione', passi: [['clic', '#gestione-digitale-continua']], anche: ['orizz', 'ridotto'], foto: 'nuova-partita-configurazione', atteso: ['configPlayers', 'configMode', 'configModeStandardHint', 'configModeExpeditionHint'] },
+  { id: 'Nuova partita: Configurazione con Maggoth, 4 giocatori', anche: ['orizz'], foto: 'nuova-partita-maggoth-4-giocatori', atteso: ['configPlayers', 'turnPairsOption', '.config-turn-pairs'], passi: [
     ['js', `[...document.querySelectorAll('.flusso-giocatori-voce')].find(e => e.textContent.trim() === '4').click();`],
     ['clic', '.cfg-nemesi .cfg-riquadro'],
     ['js', `[...document.querySelectorAll('.flusso-schermo-elenco .flusso-box-nemesi')].find(e => e.textContent.includes('Maggoth')).click();`]] },

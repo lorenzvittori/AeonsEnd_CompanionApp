@@ -44,13 +44,14 @@ export function apriMenuBox(): void {
   const albero = creaAlberoBox(voci, bozza, waveChiuse, contatore, () => undefined);
   const elenco = el('div', 'biblioteca-fpanel-list');
   elenco.appendChild(albero.nodo);
+  const descrizione = el('p', 'flusso-box-intro', T.configBoxesHint);
   const azzera = el('button', 'biblioteca-fpanel-clear', T.libraryClear);
   azzera.type = 'button';
   const applica = el('button', 'biblioteca-fpanel-apply', T.libraryApply);
   applica.type = 'button';
   const azioni = el('div', 'biblioteca-fpanel-actions');
   azioni.append(azzera, applica);
-  pannello.append(titolo, elenco, azioni);
+  pannello.append(titolo, descrizione, elenco, azioni);
   let chiudi: () => void = () => undefined;
   azzera.addEventListener('click', () => { bozza.clear(); albero.aggiorna(); });
   applica.addEventListener('click', () => {
