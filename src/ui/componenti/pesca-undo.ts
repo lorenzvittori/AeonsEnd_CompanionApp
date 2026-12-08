@@ -131,7 +131,7 @@ export function openDeckDraw(): void {
     if (!cards.length) return;
     const maxHeight = Math.min(window.innerHeight * 0.34, 280);
     const maxWidth = Math.min(maxHeight * 63 / 88, bank.clientWidth);
-    const width = maxWidth;
+    const width = maxWidth * 0.85;
     const sidePadding = (bank.clientWidth - width) / 2;
     bank.style.paddingLeft = sidePadding + 'px';
     bank.style.paddingRight = sidePadding + 'px';
