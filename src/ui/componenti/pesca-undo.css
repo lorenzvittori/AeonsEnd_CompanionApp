@@ -21,7 +21,7 @@
 }
 .ae-deck-batch { width: min(720px, 100%); }
 .ae-deck-batch-bank {
-  display: flex; gap: 8px; align-content: start; width: 100%; max-height: min(58dvh, 560px);
+  display: flex; gap: 16px; align-content: start; box-sizing: border-box; width: 100%; max-height: min(58dvh, 560px);
   overflow-x: auto; overflow-y: hidden; overscroll-behavior: contain;
 }
 .ae-deck-batch-card { display: flex; flex: 0 0 auto; min-width: 0; flex-direction: column; align-items: center; gap: 8px; }
