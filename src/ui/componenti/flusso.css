@@ -93,7 +93,7 @@
 .flusso-modalita { display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); align-items: center; }
 .flusso-modalita-voce {
   position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 6px;
-  min-height: 124px; padding: 8px 6px 14px; background: none; border: 0; cursor: pointer;
+  min-height: 44px; padding: 8px 6px 14px; background: none; border: 0; cursor: pointer;
   font: 400 16px/20px var(--ae-font-ui); color: var(--flusso-testo-tenue); text-align: center;
 }
 .flusso-modalita-testo { flex: 0 0 auto; }

@@ -4,7 +4,7 @@ Pezzi riusabili dell'interfaccia, o sempre presenti nella partita. Livello 3: im
 componenti. Ogni pezzo con stile ha il suo `.css` accanto (importato da `stili/indice.ts`).
 
 ## File
-- `flusso-casella.ts`, `flusso-selettori.ts`, `flusso-nemesi.ts` (fase 2): casella con spunta; intestazione di sezione, selettore dei giocatori (icone `players-N.svg`) e della modalità con descrizioni; ritratto, lucchetto, tag della battaglia e riquadro nemesi. Stili in `flusso.css`.
+- `flusso-casella.ts`, `flusso-selettori.ts`, `flusso-nemesi.ts` (fase 2): casella con spunta; intestazione di sezione, selettore compatto dei giocatori (icone `players-N.svg`) e della modalità; ritratto, lucchetto, tag della battaglia e riquadro nemesi. La descrizione della modalità sta nel pannello della schermata Configurazione. Stili in `flusso.css`.
 - `flusso-testata.ts`, `flusso-titolo.ts`, `flusso-interruttore.ts`, `flusso-pulsante.ts`, `flusso-icone.ts` + `flusso.css`: i pezzi del flusso Nuova partita in tre fasi: testata con numero della fase, X e avanzamento a tre segmenti; titolo di fase con ornamento; interruttore (oggi solo acceso e bloccato, pronto per gli stati modificabili); pulsante principale in basso; le icone SVG approvate dal designer (non si ridisegnano e non si usa `vector-effect`).
 - `animazioni.ts`: `lockFor(ms)` (blocca i tocchi e ridisegna alla fine), `fastScrollTo` (scorrimenti animati del 50% più veloci,
   260ms, interrompibili), gesti (`trackDrag`), `buzz` (vibrazione Android), `shakeApp`, durate (`MORPH_MS`, `ENTER_MS`, `BG_SLIDE_MS`).
