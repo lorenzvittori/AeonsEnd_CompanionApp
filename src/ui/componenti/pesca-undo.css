@@ -26,8 +26,9 @@
 }
 .ae-deck-batch-card { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 8px; }
 .ae-deck-batch-art { flex: 0 0 auto; transition: width var(--ae-duration-value) ease-out, height var(--ae-duration-value) ease-out; }
-.ae-deck-batch-actions { display: flex; width: 100%; flex-direction: column; gap: 6px; }
+.ae-deck-batch-actions { display: flex; width: 100%; gap: 6px; }
 .ae-deck-batch-action {
-  width: 100%; min-width: 0; min-height: 44px; padding: 6px; font-size: 12px; line-height: 16px; overflow-wrap: anywhere;
+  flex: 1 1 0; min-width: 0; min-height: 44px; padding: 6px;
 }
+.ae-deck-batch-action svg { display: block; width: 24px; height: 24px; }
 .ae-deck-batch-footer { flex: 0 0 auto; }
