@@ -23,8 +23,9 @@ flowchart LR
     F2 -.->|"scelte"| ST["Stato temporaneo<br/>stato/flusso-nuova-partita.ts"]
 ```
 
-Si scelgono **giocatori** (2, 3, 4), **modalità** (Standard o Spedizione, entrambe con una descrizione), **Box della partita** (di partenza gli ultimi usati che sono
-ancora in collezione, altrimenti tutta la collezione), **nemesi** (dall'elenco o a caso). Ogni modalità mostra una breve descrizione nel selettore.
+Si scelgono **giocatori** (2, 3, 4), **modalità** (Standard o Spedizione), **Box della partita** (di partenza gli ultimi usati che sono
+ancora in collezione, altrimenti tutta la collezione), **nemesi** (dall'elenco o a caso). Sotto il selettore, un pannello descrive la modalità scelta
+e indica quali carte nemesi e tesori sono inclusi.
 Con quattro giocatori si può attivare o disattivare l'uso delle carte turno 1/2 e 3/4 (attivo di default). Nel menu dei Box si sceglie tra quelli della collezione, da cui arrivano maghi, carte mercato, tesori e nemesi. L'elenco delle nemesi è sempre raggruppato per Box e ogni nemesi mostra il tag della propria battaglia. La casella "Includi Nemesi esterne compatibili" aggiunge
 le nemesi dei Box che non hai scelto, ma solo quelle che l'app sa gestire (con il lucchetto).
 

@@ -36,7 +36,10 @@ export const GIRO = [
   // --- Nuova partita: le tre fasi (Gestione digitale, Configurazione, Preparazione) ---
   { id: 'Nuova partita: Gestione digitale', passi: [['clic', '.start-home-new']], anche: ['orizz', 'ridotto'], foto: 'nuova-partita-gestione-digitale', atteso: ['digitalTitle'],
     forza: [['#gestione-digitale-continua', ['hover']], ['#gestione-digitale-continua', ['active']], ['#gestione-digitale-continua', ['focus-visible']]] },
-  { id: 'Nuova partita: Configurazione', passi: [['clic', '#gestione-digitale-continua']], anche: ['orizz', 'ridotto'], foto: 'nuova-partita-configurazione', atteso: ['configPlayers', 'configMode', 'configModeStandardHint', 'configModeExpeditionHint'] },
+  { id: 'Nuova partita: Configurazione', passi: [['clic', '#gestione-digitale-continua']], anche: ['orizz', 'ridotto'], foto: 'nuova-partita-configurazione',
+    atteso: ['configPlayers', 'configMode', 'configModePanelTitleExpedition', 'configModePanelDescriptionExpedition', 'configModeFeatureBasicNemesis', 'configModeFeatureUpgradedNemesis', 'configModeFeatureTreasures'] },
+  { id: 'Nuova partita: Configurazione, modalità Standard', passi: [['clic', '.flusso-modalita-voce[data-valore="standard"]']] },
+  { id: 'Nuova partita: Configurazione, modalità Spedizione', passi: [['clic', '.flusso-modalita-voce[data-valore="expedition"]']] },
   { id: 'Nuova partita: Configurazione con Maggoth, 4 giocatori', anche: ['orizz'], foto: 'nuova-partita-maggoth-4-giocatori', atteso: ['configPlayers', 'turnPairsOption', '.config-turn-pairs'], passi: [
     ['js', `[...document.querySelectorAll('.flusso-giocatori-voce')].find(e => e.textContent.trim() === '4').click();`],
     ['clic', '.cfg-nemesi .cfg-riquadro'],
