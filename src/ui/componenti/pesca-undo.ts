@@ -139,7 +139,7 @@ export function openDeckDraw(): void {
       card.node.style.width = width + 'px';
       card.art.style.width = width + 'px';
       card.art.style.height = width * 88 / 63 + 'px';
-      card.actions.style.width = width * 0.85 + 'px';
+      card.actions.style.width = width + 'px';
     });
   };
 
