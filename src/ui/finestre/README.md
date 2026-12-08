@@ -17,7 +17,8 @@ Ogni finestra con stile ha il suo `.css` accanto.
   `regole/biblioteca-box.ts`): ogni wave è un gruppo che si apre e si chiude (tutte aperte all'inizio, lo stato resta finché la Biblioteca è
   aperta) con "Standalone Box", le espansioni indentate con i rami, "Select all / Deselect all" e il conteggio scelte/totale; scelte
   indipendenti, valgono solo con Applica, "n selected" in testata. Salvato in localStorage dal menu principale (`boxGlobaliSalvati`
-  scarta gli identificativi non più validi); aperto dal setup della partita, la scelta vale solo per quell'apertura.
+  scarta gli identificativi non più validi; senza scelta salvata `boxInizialiBiblioteca` parte dalla collezione, oppure da tutte le
+  scatole se la collezione è vuota; applicando 0 scatole la Biblioteca resta vuota); aperto dal setup della partita, la scelta vale solo per quell'apertura.
   Mercato: una riga di filtri (lente con campo di ricerca sovrapposto per nome, ID o effetto; box Meccaniche, Costo con menu
   a selezione multipla, Azzera/Applica, in sovrapposizione; stella = solo preferite), chip dei filtri attivi con la X; caroselli per
   costo (carta al 47%) o griglia (un costo solo); tutte le carte nella Biblioteca usano l'immagine completa WebP a qualità 90, anche

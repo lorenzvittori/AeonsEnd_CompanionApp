@@ -31,11 +31,11 @@ export function categoriaDiTesoro(carta: Pick<CartaTesoro, 'type'>): TipoSupply 
   }
 }
 
-// Filtri dei Tesori: testo (nome, id o effetto), set (codici di products.json, vuoto = tutti), preferite (chiavi di
-// chiaveCarta con sezione 'tesori', null = filtro spento)
+// Filtri dei Tesori: testo (nome, id o effetto), set (codici di products.json; null = tutti, insieme vuoto = nessun tesoro),
+// preferite (chiavi di chiaveCarta con sezione 'tesori', null = filtro spento)
 export interface FiltriTesori {
   ricerca: string;
-  set: ReadonlySet<string>;
+  set: ReadonlySet<string> | null;
   preferite: ReadonlySet<string> | null;
 }
 
@@ -52,7 +52,7 @@ export function filtraTesori(carte: readonly CartaTesoro[], livello: LivelloTeso
   return carte
     .filter(c => (livello === null || c.level === livello)
       && (categoria === null || categoriaDiTesoro(c) === categoria)
-      && (filtri.set.size === 0 || filtri.set.has(c.boxCode))
+      && (filtri.set === null || filtri.set.has(c.boxCode))
       && (filtri.preferite === null || filtri.preferite.has(chiaveCarta('tesori', c)))
       && (q === '' || [c.name, c.id, c.effect ?? ''].some(testo => normalizza(testo).includes(q))))
     .sort(confrontoNome);

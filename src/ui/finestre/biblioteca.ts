@@ -7,8 +7,8 @@
 // Stato separato dalla partita: aprire la Biblioteca non tocca il mazzo, i turni o il salvataggio.
 // I dati (carte, tesori, meccaniche, categoria) sono in biblioteca-dati.ts; le preferite in biblioteca-preferiti.ts.
 // Oltre 500 righe: un solo openLibrary con lo stato condiviso da tutti i disegni; dividerlo vorrebbe dire passare lo stato.
-// Livello 6 (finestre). Dipende da: regole/biblioteca.ts, regole/biblioteca-nemesi.ts, regole/tesori.ts, dati/, stato/catalogo.ts, ui/ base (testi,
-// dom, pagina, colori-meccaniche), ui/componenti/dialoghi.ts (updateInert), ui/finestre/biblioteca-*.ts.
+// Livello 4 (finestre). Dipende da: regole/biblioteca.ts, regole/biblioteca-nemesi.ts, regole/tesori.ts, dati/, stato/ (catalogo,
+// preferenze), ui/ base (testi, dom, pagina, colori-meccaniche), ui/componenti/dialoghi.ts (updateInert), ui/finestre/biblioteca-*.ts.
 // Usato da: ui/schermate/menu.ts (pulsante Biblioteca). Stile: biblioteca.css.
 
 import { T } from '../testi.ts';
@@ -16,10 +16,11 @@ import { el, icon } from '../dom.ts';
 import { updateInert } from '../componenti/dialoghi.ts';
 import { app, startLayer } from '../pagina.ts';
 import { catalogo } from '../../stato/catalogo.ts';
+import { preferenze } from '../../stato/preferenze.ts';
 import type { Carta, CartaSupply, CartaTesoro, TipoSupply } from '../../tipi/dati.ts';
 import { boxEntroAmbito } from '../../regole/biblioteca-box.ts';
-import { CATEGORIE_MERCATO, chiaveCarta, etichettaCosto, fasciaCosto, filtra, meccanicheConTipi, meccanicheDi,
-  meccanicheDiCategoria, raggruppaPerCosto, setPresenti } from '../../regole/biblioteca.ts';
+import { CATEGORIE_MERCATO, boxInizialiBiblioteca, chiaveCarta, etichettaCosto, fasciaCosto, filtra, meccanicheConTipi,
+  meccanicheDi, meccanicheDiCategoria, raggruppaPerCosto, setPresenti } from '../../regole/biblioteca.ts';
 import { LIVELLI_TESORO, categorieTesoro, filtraTesori } from '../../regole/tesori.ts';
 import type { LivelloTesoro } from '../../regole/tesori.ts';
 import { COLORE_TIPO_NEMESI, SEZIONE_NEMESI, TIER_NEMESI, TIPI_NEMESI, carteGeneriche, filtraNemesi,
@@ -77,9 +78,10 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
   // per questa apertura (non si salva, e la selezione salvata resta com'era)
   const dalSetup = preselezione !== undefined;
   const ambito = preselezione?.ambito ? new Set(preselezione.ambito) : null;
+  const validiBox = new Set(espansioniBiblioteca().map(s => s.codice));
   const boxIniziali = preselezione
     ? (ambito ? boxEntroAmbito(new Set(preselezione.set), ambito) : preselezione.set)
-    : leggiBoxGlobali(new Set(espansioniBiblioteca().map(s => s.codice)));
+    : boxInizialiBiblioteca(leggiBoxGlobali(validiBox), preferenze.collection, validiBox);
   const stato = {
     scheda: (preselezione?.scheda ?? 'mercato') as Scheda,
     preferenze: leggiPreferenze(),
@@ -329,8 +331,6 @@ export function openLibrary(trigger?: HTMLElement | null, preselezione?: Presele
   attivi.append(attiviLista, azzeraTutti);
   azzeraTutti.addEventListener('click', () => {
     stato.ricerca = '';
-    // Con l'ambito (Preparazione) i Box tornano tutti i Box della partita: non si esce dall'ambito
-    stato.set = ambito ? new Set(ambito) : new Set<string>();
     stato.meccaniche.clear();
     stato.costi.clear();
     stato.soloPreferite = false;

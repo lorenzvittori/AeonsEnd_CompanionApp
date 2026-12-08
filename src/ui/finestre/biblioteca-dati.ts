@@ -110,13 +110,13 @@ export function salvaPreferenze(preferenze: PreferenzeBiblioteca): void {
   }
 }
 
-// Il filtro Box salvato, solo con gli identificativi ancora validi
-export function leggiBoxGlobali(validi: ReadonlySet<string>): string[] {
+// Il filtro Box salvato, solo con gli identificativi ancora validi (null se assente o non valido)
+export function leggiBoxGlobali(validi: ReadonlySet<string>): string[] | null {
   let testo: string | null = null;
   try {
     testo = localStorage.getItem(CHIAVE_BOX);
   } catch {
-    // Il browser può negare lo storage: nessuna espansione scelta
+    // Il browser può negare lo storage: usa il valore predefinito
   }
   return boxGlobaliSalvati(testo, validi);
 }

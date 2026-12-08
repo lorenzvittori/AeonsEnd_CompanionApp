@@ -14,7 +14,7 @@ import { chiaveCarta } from '../src/regole/biblioteca.ts';
 const carte: Carta[] = checkCards(JSON.parse(readFileSync(join(process.cwd(), 'public', 'cards_nemesis.json'), 'utf8'))).value;
 
 const nessuno = new Set<string>();
-const tutti: FiltriNemesi = { ricerca: '', set: nessuno, tipi: nessuno, tier: null, preferite: null };
+const tutti: FiltriNemesi = { ricerca: '', set: null, tipi: nessuno, tier: null, preferite: null };
 
 // Una carta per id (il test fallisce chiaramente se il dato non c'è più)
 function carta(id: string): Carta {
@@ -72,6 +72,7 @@ describe('filtri', () => {
     const risultati = filtraNemesi(carte, 'Basic', { ...tutti, set: scelti });
     expect(risultati.length).toBeGreaterThan(0);
     expect(risultati.every(c => scelti.has(c.boxCode))).toBe(true);
+    expect(filtraNemesi(carte, 'Basic', { ...tutti, set: nessuno })).toEqual([]);
   });
 
   it('le tipologie sono in OR: Attack e Power, mai Minion', () => {

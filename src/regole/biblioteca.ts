@@ -23,12 +23,12 @@ export function etichettaCosto(fascia: number): string {
 }
 
 // Filtri combinabili (AND tra tipi diversi, OR dentro lo stesso tipo): testo (nome, id o effetto), set (codici di
-// products.json, vuoto = tutti), meccaniche (nomi nell'app, vuoto = tutte; una carta passa se ha almeno una di quelle),
-// costi (fasce, vuoto = tutti), preferite (chiavi di chiaveCarta, null = filtro spento), sezione (per le chiavi delle
-// preferite: 'mercato' se non si dice altro)
+// products.json; null = nessun filtro sui set, insieme vuoto = nessuna carta), meccaniche (nomi nell'app, vuoto = tutte;
+// una carta passa se ha almeno una di quelle), costi (fasce, vuoto = tutti), preferite (chiavi di chiaveCarta, null =
+// filtro spento), sezione (per le chiavi delle preferite: 'mercato' se non si dice altro)
 export interface Filtri {
   ricerca: string;
-  set: ReadonlySet<string>;
+  set: ReadonlySet<string> | null;
   meccaniche: ReadonlySet<string>;
   costi: ReadonlySet<number>;
   preferite: ReadonlySet<string> | null;
@@ -68,7 +68,7 @@ function cercaNella(carta: CartaSupply, q: string): boolean {
 export function filtra(carte: readonly CartaSupply[], categoria: TipoSupply | null, filtri: Filtri): CartaSupply[] {
   const q = normalizza(filtri.ricerca);
   return carte.filter(c => (categoria === null || c.type === categoria)
-    && (filtri.set.size === 0 || filtri.set.has(c.boxCode))
+    && (filtri.set === null || filtri.set.has(c.boxCode))
     && (filtri.meccaniche.size === 0 || c.mechanics.some(m => filtri.meccaniche.has(m)))
     && (filtri.costi.size === 0 || filtri.costi.has(fasciaCosto(c.cost)))
     && (filtri.preferite === null || filtri.preferite.has(chiaveCarta(filtri.sezione ?? 'mercato', c)))
@@ -204,18 +204,32 @@ export interface PreferenzeBiblioteca {
 
 export const PREFERENZE_BIBLIOTECA_PREDEFINITE: PreferenzeBiblioteca = { categoria: 'Gem' };
 
-// Il filtro Box globale salvato (una lista di codici di espansione): si tengono solo i codici che esistono ancora nei
-// dati; testo guasto o assente = nessuna espansione scelta
-export function boxGlobaliSalvati(testo: string | null, validi: ReadonlySet<string>): string[] {
-  if (testo === null) return [];
+// Il filtro Box globale salvato (una lista di codici di espansione): null se assente, guasto o con soli codici non più
+// presenti nei dati (ricade sul predefinito); [] resta [] se l'utente ha applicato 0 scatole
+export function boxGlobaliSalvati(testo: string | null, validi: ReadonlySet<string>): string[] | null {
+  if (testo === null) return null;
   let dati: unknown;
   try {
     dati = JSON.parse(testo);
   } catch {
-    return [];
+    return null;
   }
-  if (!Array.isArray(dati)) return [];
-  return [...new Set(dati.filter((c): c is string => typeof c === 'string' && validi.has(c)))];
+  if (!Array.isArray(dati)) return null;
+  if (dati.length === 0) return [];
+  const scelti = [...new Set(dati.filter((c): c is string => typeof c === 'string' && validi.has(c)))];
+  return scelti.length > 0 ? scelti : null;
+}
+
+// Box iniziali della Biblioteca aperta dal menu: se c'è una scelta salvata si usa quella (anche [] = nessuna scatola);
+// altrimenti il predefinito è la collezione (solo i codici presenti nei dati), oppure tutte le scatole se la collezione è vuota
+export function boxInizialiBiblioteca(salvati: readonly string[] | null, collezione: ReadonlySet<string> | null,
+  validi: ReadonlySet<string>): string[] {
+  if (salvati !== null) return [...salvati];
+  if (collezione !== null) {
+    const nellaCollezione = [...collezione].filter(c => validi.has(c));
+    if (nellaCollezione.length > 0) return nellaCollezione;
+  }
+  return [...validi];
 }
 
 // Legge le preferenze dal testo salvato: un valore sbagliato o assente dà quelle predefinite

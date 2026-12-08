@@ -29,11 +29,11 @@ export const TIER_NEMESI: readonly number[] = [1, 2, 3];
 // Chiave delle preferite delle carte nemesi (le preferite del Mercato e dei Tesori hanno sezioni proprie)
 export const SEZIONE_NEMESI = 'nemesi';
 
-// I filtri della scheda. Vuoto (set e tipi) o null (tier, preferite) = filtro spento; una tipologia qualsiasi tra quelle
-// scelte basta (OR); i filtri diversi si combinano (AND)
+// I filtri della scheda. Vuoto (tipi) o null (set, tier, preferite) = filtro spento; set vuoto = nessuna carta;
+// una tipologia qualsiasi tra quelle scelte basta (OR); i filtri diversi si combinano (AND)
 export interface FiltriNemesi {
   ricerca: string;
-  set: ReadonlySet<string>;
+  set: ReadonlySet<string> | null;
   tipi: ReadonlySet<string>;
   tier: number | null;
   preferite: ReadonlySet<string> | null;
@@ -56,7 +56,7 @@ export function carteGeneriche(carte: readonly Carta[], categoria: CategoriaGene
 export function filtraNemesi(carte: readonly Carta[], categoria: CategoriaGenerica | null, filtri: FiltriNemesi): Carta[] {
   const q = normalizza(filtri.ricerca);
   return carteGeneriche(carte, categoria).filter(c =>
-    (filtri.set.size === 0 || filtri.set.has(c.boxCode))
+    (filtri.set === null || filtri.set.has(c.boxCode))
     && (filtri.tipi.size === 0 || filtri.tipi.has(c.type))
     && (filtri.tier === null || c.tier === filtri.tier)
     && (filtri.preferite === null || filtri.preferite.has(chiaveCarta(SEZIONE_NEMESI, c)))

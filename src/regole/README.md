@@ -8,9 +8,9 @@ l'ora come `now()`, gli uid come `newUid()`) e restituiscono il risultato, oppur
 
 ## File
 - `caso.ts`: mescolare e scegliere a caso (tipo `Caso` = la funzione del caso).
-- `biblioteca.ts`: logica della Biblioteca (mercato): filtri combinabili (ricerca su nome, id ed effetto; set; meccaniche; costo),
+- `biblioteca.ts`: logica della Biblioteca (mercato): filtri combinabili (ricerca su nome, id ed effetto; set, dove insieme vuoto = nessuna carta e `null` = nessun filtro; meccaniche; costo),
   fasce di costo (8 e oltre in "8+"), raggruppamento a ordine fisso (costo crescente, nome) delle carte supply, set e meccaniche
-  presenti, preferenze salvate (lettura da testo; il vecchio campo dell'ordinamento si ignora). Provata in `tests/biblioteca.test.ts`.
+  presenti, preferenze salvate (lettura da testo; il vecchio campo dell'ordinamento si ignora) e scelta iniziale dei Box (`boxGlobaliSalvati`, `boxInizialiBiblioteca`). Provata in `tests/biblioteca.test.ts` e `tests/biblioteca-box.test.ts`.
 - `biblioteca-box.ts`: l'albero del filtro Box della Biblioteca: i codici di `products.json` raggruppati per wave (`"4"` scatola, `"4.1"`
   espansione), conteggi scelte/totale, Select all / Deselect all su una sola wave. Solo presentazione, il filtro delle carte non cambia.
   Provata in `tests/biblioteca-box-wave.test.ts`.

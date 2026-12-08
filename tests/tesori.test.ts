@@ -11,7 +11,7 @@ import type { CartaTesoro } from '../src/tipi/dati.ts';
 const grezzo: unknown = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'public', 'cards_treasure.json'), 'utf8'));
 const letto = checkTreasureCards(grezzo);
 const tesori: CartaTesoro[] = letto.value;
-const nessunFiltro = { ricerca: '', set: new Set<string>(), preferite: null };
+const nessunFiltro = { ricerca: '', set: null, preferite: null };
 
 describe('Tesori: dati reali', () => {
   it('tutte le carte di cards_treasure.json passano il controllo', () => {
@@ -74,6 +74,7 @@ describe('Tesori: filtri', () => {
     expect(solo.length).toBeGreaterThan(0);
     expect(due.length).toBeGreaterThan(solo.length);
     expect(due.every(c => c.boxCode === '4.1' || c.boxCode === '4.2')).toBe(true);
+    expect(filtraTesori(tesori, 1, null, { ...nessunFiltro, set: new Set() })).toEqual([]);
   });
 
   it('le preferite sono quelle con la sezione tesori: il Mercato non le conta', () => {

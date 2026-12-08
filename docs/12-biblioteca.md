@@ -23,7 +23,7 @@ espansioni): dal menu principale è quello che hai salvato, dalla Preparazione s
 
 ```mermaid
 flowchart TD
-    M["Menu iniziale<br/>pulsante Biblioteca"] -->|"openLibrary senza preselezione"| B["Biblioteca<br/>parte dal Mercato<br/>Box = quello salvato"]
+    M["Menu iniziale<br/>pulsante Biblioteca"] -->|"openLibrary senza preselezione"| B["Biblioteca<br/>parte dal Mercato<br/>Box = salvato o collezione"]
     P["Preparazione<br/>barra Tesori o barra Mercato"] -->|"openLibrary con preselezione<br/>sezione + scatole della collezione"| B2["Biblioteca<br/>parte dalla sezione della barra<br/>Box = collezione, temporaneo"]
     B --> S["Sfogliare, filtrare, stella, zoom"]
     B2 --> S
@@ -37,7 +37,9 @@ flowchart TD
 Passo per passo:
 
 1. **Dal menu principale.** Il pulsante "Biblioteca" chiama `openLibrary()` senza preselezione: si apre il **Mercato** e nel filtro Box c'è
-   l'ultima scelta che avevi salvato (se un'espansione non esiste più nei dati, viene scartata).
+   l'ultima scelta che avevi salvato (se un'espansione non esiste più nei dati, viene scartata). Se non hai mai salvato un filtro Box,
+   il **predefinito è la tua collezione** (`preferenze.collection`); se anche la collezione è vuota, vengono selezionate **tutte** le scatole
+   disponibili. Selezionando 0 scatole (*Azzera* e poi *Applica*), non viene mostrata nessuna carta.
 2. **Dalla Preparazione.** Un tocco sulla barra **Tesori** o sulla barra **Mercato** chiama `openLibrary()` con una preselezione
    (`PreselezioneBiblioteca`): la sezione della barra e, nel Box, le scatole della tua collezione (`scatoleInCollezione()` in
    `ui/schermate/crea-mazzo-barre.ts`). Le puoi cambiare, ma la scelta vale **solo per quell'apertura**: non viene salvata e la selezione salvata
@@ -54,7 +56,8 @@ Passo per passo:
    chiuderlo (all'inizio sono tutte aperte, si possono tenere aperte più wave insieme). Dentro, "Standalone Box" (la scatola principale) e sotto,
    indentate e unite da rami come in un file manager, le sue espansioni; in fondo "Select all / Deselect all", che agisce solo su quella wave.
    Le caselle sono **indipendenti** (scegliere la scatola non sceglie le espansioni, né il contrario); una wave con almeno una scelta è dorata.
-   Come per gli altri filtri le scelte sono una bozza: valgono con "Applica" ("Azzera" le toglie tutte) e il numero sull'icona resta quello delle
+   Come per gli altri filtri le scelte sono una bozza: valgono con "Applica" ("Azzera" le toglie tutte; dal menu principale applicare con
+   0 caselle lascia la Biblioteca vuota, dalla Preparazione ripristina tutti i Box della partita) e il numero sull'icona resta quello delle
    singole scatole scelte, non quello delle wave; mentre il menu è aperto segue la bozza (si aggiorna a ogni casella) e, se si chiude senza
    Applica, torna al numero del filtro applicato (il filtro delle carte cambia comunque solo con Applica).
 
@@ -165,7 +168,7 @@ flowchart TD
         PRE["biblioteca-preferiti.ts<br/>preferite, alternaPreferita, ascoltaPreferite"]
     end
     subgraph REG["regole/ · livello 0"]
-        RB["biblioteca.ts<br/>filtra, raggruppaPerCosto, chiaveCarta,<br/>meccanicheConTipi, leggiPreferiti,<br/>boxGlobaliSalvati, leggiPreferenzeBiblioteca"]
+        RB["biblioteca.ts<br/>filtra, raggruppaPerCosto, chiaveCarta,<br/>meccanicheConTipi, leggiPreferiti,<br/>boxGlobaliSalvati, boxInizialiBiblioteca,<br/>leggiPreferenzeBiblioteca"]
         RN["biblioteca-nemesi.ts<br/>filtraNemesi, raggruppaPerTier"]
         RW["biblioteca-box.ts<br/>raggruppaPerWave, contaSceltiWave, selezionaWave"]
         RT["tesori.ts<br/>categorieTesoro, filtraTesori"]
@@ -204,7 +207,7 @@ Passo per passo:
    `disegnaNemesi()`. Ogni tocco su un filtro cambia lo stato e richiama `disegnaTutto()`.
 3. **`regole/biblioteca.ts`** decide *quali* carte mostrare nel Mercato (`filtra()`), come raggrupparle (`raggruppaPerCosto()`, fasce di costo, "8+"),
    quali meccaniche offrire (`meccanicheConTipi()`), la chiave di una carta preferita (`chiaveCarta()`) e come leggere dal testo salvato le preferenze,
-   il Box (`boxGlobaliSalvati()`) e i preferiti (`leggiPreferiti()`). `regole/tesori.ts` e `regole/biblioteca-nemesi.ts` fanno lo stesso per i Tesori
+   il Box (`boxGlobaliSalvati()`, `boxInizialiBiblioteca()`) e i preferiti (`leggiPreferiti()`). `regole/tesori.ts` e `regole/biblioteca-nemesi.ts` fanno lo stesso per i Tesori
    (`categorieTesoro()`, `filtraTesori()`) e per le carte generiche (`filtraNemesi()`, `raggruppaPerTier()`); riusano da `regole/biblioteca.ts` la chiave e la
    ricerca senza accenti. Sono provate in `tests/biblioteca.test.ts`, `tests/tesori.test.ts` e `tests/biblioteca-nemesi.test.ts`.
 4. **`ui/finestre/biblioteca-dati.ts`** è l'unico che parla con il browser per i dati: legge i JSON (una volta sola, con `loadJson()` e i controlli),

@@ -17,7 +17,7 @@ const meccaniche: Meccanica[] = checkMechanics(JSON.parse(readFileSync(join(publ
 
 const nessuno = new Set<string>();
 const nessunoCosto = new Set<number>();
-const tutti: Filtri = { ricerca: '', set: nessuno, meccaniche: nessuno, costi: nessunoCosto, preferite: null };
+const tutti: Filtri = { ricerca: '', set: null, meccaniche: nessuno, costi: nessunoCosto, preferite: null };
 
 describe('preferite', () => {
   it("la chiave distingue sezione, tipo, set e id (l'id da solo non basta)", () => {
@@ -103,6 +103,8 @@ describe('filtri', () => {
     expect(r.every(c => set.has(c.boxCode) && c.cost === 5 && c.type === 'Gem')).toBe(true);
     // Un set senza carte di quel costo: nessun risultato, non un errore
     expect(filtra(carte, 'Gem', { ricerca: 'zzzz-nessuna', set, meccaniche: nessuno, costi: nessunoCosto, preferite: null })).toEqual([]);
+    // Nessun box selezionato (insieme vuoto): nessuna carta visibile
+    expect(filtra(carte, 'Gem', { ...tutti, set: nessuno })).toEqual([]);
   });
 });
 
