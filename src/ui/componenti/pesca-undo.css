@@ -1,4 +1,4 @@
-/* pesca-undo.css: passo Pesca animato, undo sospeso, "Pesca carta" dal mazzo in alto, conferma di uscita, passaggio dalla pagina iniziale alla partita
+/* pesca-undo.css: passo Pesca animato, undo sospeso, banco del mazzo nemesi, conferma di uscita, passaggio dalla pagina iniziale alla partita
    Elementi creati da: ui/componenti/pesca-undo.ts.
    Ordine: nessuna dipendenza dagli altri file (non ritoccano gli stessi elementi a pari specificità). Si importa da src/stili/indice.ts. */
 
@@ -19,3 +19,20 @@
   position: absolute; min-width: 0; min-height: 44px; padding: 0 18px; box-shadow: 0 6px 20px color-mix(in srgb, var(--ombra) 70%, transparent);
   animation: ae-pop .2s cubic-bezier(.2, 1.4, .4, 1) both;
 }
+.ae-deck-batch { width: min(720px, 100%); }
+.ae-deck-batch-bank {
+  display: flex; gap: 16px; align-content: start; box-sizing: border-box; width: 100%; max-height: min(58dvh, 560px);
+  padding-bottom: 14px; overflow-x: scroll; overflow-y: hidden; overscroll-behavior: contain;
+  scrollbar-color: var(--ae-text-muted) color-mix(in srgb, var(--ae-text-muted) 20%, transparent); scrollbar-width: thin;
+}
+.ae-deck-batch-bank::-webkit-scrollbar { height: 8px; }
+.ae-deck-batch-bank::-webkit-scrollbar-track { background: color-mix(in srgb, var(--ae-text-muted) 20%, transparent); border-radius: 999px; }
+.ae-deck-batch-bank::-webkit-scrollbar-thumb { background: var(--ae-text-muted); border-radius: 999px; }
+.ae-deck-batch-card { display: flex; flex: 0 0 auto; min-width: 0; flex-direction: column; align-items: center; gap: 8px; }
+.ae-deck-batch-art { flex: 0 0 auto; transition: width var(--ae-duration-value) ease-out, height var(--ae-duration-value) ease-out; }
+.ae-deck-batch-actions { display: flex; width: 100%; justify-content: space-between; }
+.ae-deck-batch-action {
+  box-sizing: border-box; flex: 0 0 28%; min-width: 0; min-height: 44px; padding: 6px;
+}
+.ae-deck-batch-action svg { display: block; width: 20px; height: 20px; }
+.ae-deck-batch-footer { flex: 0 0 auto; }

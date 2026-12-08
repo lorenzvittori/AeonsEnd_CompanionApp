@@ -58,7 +58,8 @@ export const FLY_MS = 720;
 
 export const FLY_STAGGER = 120;
 
-export function flyToDiscard(nodes: readonly (Element | null)[]): void {
+export function flyToDiscard(nodes: readonly (Element | null)[]): () => void {
+  const cancellaVoli: (() => void)[] = [];
   const target = dockDiscard.getBoundingClientRect();
   nodes.filter((n): n is HTMLElement => n instanceof HTMLElement).forEach((node, i) => {
     const r = node.getBoundingClientRect();
@@ -74,30 +75,38 @@ export function flyToDiscard(nodes: readonly (Element | null)[]): void {
     const dy = target.top + target.height / 2 - (r.top + r.height / 2);
     const s = target.width / r.width;
     let landed = false;
-    const land = () => {
+    let animation: Animation | null = null;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const land = (bump: boolean) => {
       if (landed) return;
       landed = true;
+      if (timer !== null) clearTimeout(timer);
+      if (!bump) animation?.cancel();
       ghost.remove();
       ui.flyingDiscards = Math.max(0, ui.flyingDiscards - 1);
       renderDockPiles();
-      dockDiscard.classList.remove('is-bump');
-      void dockDiscard.offsetWidth;
-      dockDiscard.classList.add('is-bump');
+      if (bump) {
+        dockDiscard.classList.remove('is-bump');
+        void dockDiscard.offsetWidth;
+        dockDiscard.classList.add('is-bump');
+      }
     };
+    cancellaVoli.push(() => land(false));
     const delay = i * FLY_STAGGER;
     if (ghost.animate && !reducedMotion.matches) {
-      const anim = ghost.animate([
+      animation = ghost.animate([
         { transform: 'translate(0, 0) rotate(0deg) scale(1)', opacity: 1, offset: 0 },
         { transform: `translate(${dx * 0.04}px, ${-28}px) rotate(-5deg) scale(1.05)`, opacity: 1, offset: 0.18 },
         { transform: `translate(${dx * 0.55}px, ${dy * 0.45 - 60}px) rotate(-16deg) scale(${(1 + s) / 2})`, opacity: 1, offset: 0.6 },
         { transform: `translate(${dx}px, ${dy}px) rotate(0deg) scale(${s})`, opacity: 0.9, offset: 1 }
       ], { duration: FLY_MS, delay, easing: 'cubic-bezier(.45, 0, .25, 1)', fill: 'both' });
-      anim.onfinish = land;
-      setTimeout(land, FLY_MS + delay + 200);
+      animation.onfinish = () => land(true);
+      timer = setTimeout(() => land(true), FLY_MS + delay + 200);
     } else {
-      setTimeout(land, delay + 100);
+      timer = setTimeout(() => land(true), delay + 100);
     }
   });
+  return () => cancellaVoli.forEach(cancel => cancel());
 }
 
 // Nome della nemesi in testata: il blocco è largo al massimo quanto la sua colonna (testata.css .ae-phase max-width) e,
