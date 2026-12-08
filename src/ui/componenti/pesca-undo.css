@@ -21,10 +21,10 @@
 }
 .ae-deck-batch { width: min(720px, 100%); }
 .ae-deck-batch-bank {
-  display: grid; gap: 8px; align-content: start; width: 100%; max-height: min(58dvh, 560px);
-  overflow: auto; overscroll-behavior: contain;
+  display: flex; gap: 8px; align-content: start; width: 100%; max-height: min(58dvh, 560px);
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior: contain;
 }
-.ae-deck-batch-card { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 8px; }
+.ae-deck-batch-card { display: flex; flex: 0 0 auto; min-width: 0; flex-direction: column; align-items: center; gap: 8px; }
 .ae-deck-batch-art { flex: 0 0 auto; transition: width var(--ae-duration-value) ease-out, height var(--ae-duration-value) ease-out; }
 .ae-deck-batch-actions { display: flex; width: 100%; gap: 6px; }
 .ae-deck-batch-action {

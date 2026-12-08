@@ -17,11 +17,11 @@ componenti. Ogni pezzo con stile ha il suo `.css` accanto (importato da `stili/i
   spazi, colonna del desktop `sizeColumn`, `sharedCardWidth` unica per i due turni (senza riserve: la zona 6 c'è sempre), `altezzaArea` (altezza
   dell'area delle carte senza lo spazio dell'alone), `spazioVicine()`).
 - La pesca del turno non è una finestra a parte: si fa nella schermata del mazzo dei turni (`schermate/mazzo-turni-pesca.ts`, `openDrawTurn`), vedi [schermate/README.md](../schermate/README.md).
-- `pesca-undo.ts` + `.css`: toccando il mazzo in alto si apre il banco "Pesca carta". Le carte pescate si restringono per
-  lasciare spazio alle successive; per ognuna si può scegliere Rimetti nel mazzo, Metti in gioco o Scarta tramite icone
-  SVG con etichette accessibili, affiancate e larghe quanto la carta. Alla chiusura le carte senza scelta tornano coperte
-  in cima e tutte le modifiche sono un solo passo di undo; "Annulla tutto" ripristina lo stato iniziale e lascia aperta
-  la finestra. Contiene anche Annulla sospeso e la conferma di uscita.
+- `pesca-undo.ts` + `.css`: toccando il mazzo in alto si apre il banco "Pesca carta". Le carte mantengono la larghezza
+  della prima e scorrono in orizzontale con 8px di distanza; per ognuna si può scegliere Rimetti nel mazzo, Metti in gioco
+  o Scarta tramite icone SVG con etichette accessibili, affiancate e larghe quanto la carta. Alla chiusura le carte senza
+  scelta tornano coperte in cima e tutte le modifiche sono un solo passo di undo; "Annulla tutto" ripristina lo stato
+  iniziale e lascia aperta la finestra. Contiene anche Annulla sospeso e la conferma di uscita.
 - `pulsante-principale.ts`: zona 7, l'unico pulsante e "Annulla modifiche"; disegnato dal coordinatore e dal carosello.
 - `ripristino.ts`: `restore`/`undo` lato interfaccia (animazioni ferme, finestre chiuse, carta da mostrare, `chiudiCreaMazzo`).
 - `scarti.ts` + `.css`: la pila degli scarti `#discard` (dalla più recente, tocco = carta grande in sola lettura).

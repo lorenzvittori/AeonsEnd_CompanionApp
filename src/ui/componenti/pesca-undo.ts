@@ -128,14 +128,12 @@ export function openDeckDraw(): void {
   dialog.append(drawButton, bank, footer);
 
   const fitCards = () => {
-    const count = cards.length;
-    bank.style.gridTemplateColumns = `repeat(${Math.max(1, count)}, minmax(0, 1fr))`;
-    if (!count) return;
-    const gap = 8;
+    if (!cards.length) return;
     const maxHeight = Math.min(window.innerHeight * 0.34, 280);
     const maxWidth = Math.min(maxHeight * 63 / 88, bank.clientWidth);
-    const width = Math.min(maxWidth / Math.sqrt(count), (bank.clientWidth - gap * (count - 1)) / count);
+    const width = maxWidth;
     cards.forEach(card => {
+      card.node.style.width = width + 'px';
       card.art.style.width = width + 'px';
       card.art.style.height = width * 88 / 63 + 'px';
       card.actions.style.width = width + 'px';
