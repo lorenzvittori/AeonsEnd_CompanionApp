@@ -20,10 +20,10 @@ componenti. Ogni pezzo con stile ha il suo `.css` accanto (importato da `stili/i
 - `pesca-undo.ts` + `.css`: toccando il mazzo in alto si apre il banco "Pesca carta". Le carte mantengono la larghezza
   della prima, inizialmente centrata, e scorrono in orizzontale con 16px di distanza; per ognuna si può scegliere Rimetti
   nel mazzo, Metti in gioco o Scarta tramite icone SVG con etichette accessibili, affiancate e larghe quanto la carta.
-  La barra di scorrimento è sempre visibile, con spazio dedicato sotto i pulsanti; carta e larghezza delle azioni sono
-  ridotte del 15%. Alla chiusura le carte senza scelta tornano coperte in cima e tutte le modifiche sono un solo passo
-  di undo; "Annulla tutto" ripristina lo stato iniziale e lascia aperta la finestra. Contiene anche Annulla sospeso e la
-  conferma di uscita.
+  La barra di scorrimento è sempre visibile, con spazio dedicato sotto i pulsanti; questi occupano l'85% della larghezza
+  della carta e hanno icone ridotte. Alla chiusura le carte senza scelta tornano coperte in cima e tutte le modifiche sono
+  un solo passo di undo; "Annulla tutto" ripristina lo stato iniziale e lascia aperta la finestra. Contiene anche Annulla
+  sospeso e la conferma di uscita.
 - `pulsante-principale.ts`: zona 7, l'unico pulsante e "Annulla modifiche"; disegnato dal coordinatore e dal carosello.
 - `ripristino.ts`: `restore`/`undo` lato interfaccia (animazioni ferme, finestre chiuse, carta da mostrare, `chiudiCreaMazzo`).
 - `scarti.ts` + `.css`: la pila degli scarti `#discard` (dalla più recente, tocco = carta grande in sola lettura).
