@@ -1,6 +1,6 @@
 // ui/componenti/testata.ts: la testata della partita (zona 1 della schermata "partita"): nome della nemesi con
 // battaglia, giocatori e turno (disegnaTestata, fitPhaseName), il mazzo nemesi e la pila degli scarti in alto
-// (renderDockPiles), il pulsante Menu e il volo delle carte verso gli scarti (flyToDiscard).
+// (renderDockPiles), il pulsante Menu e il volo delle carte verso le pile (flyToDiscard, flyToDeck).
 // Livello 3 (ui/componenti/). Dipende da: stato/ (partita, preferenze: lettura), ui/ base (testi, pagina,
 // dom), ui/componenti/scarti.ts. Usato da: barra dei turni, pesca-undo, finestre (scheda della carta),
 // schermate (mazzo dei turni, turni), navigazione (render).
@@ -107,6 +107,48 @@ export function flyToDiscard(nodes: readonly (Element | null)[]): () => void {
     }
   });
   return () => cancellaVoli.forEach(cancel => cancel());
+}
+
+// Una carta rimessa in cima al mazzo vola dalla carta mostrata alla pila in testata.
+export function flyToDeck(node: Element): void {
+  if (!(node instanceof HTMLElement)) return;
+  const source = node.getBoundingClientRect();
+  const target = dockDeck.getBoundingClientRect();
+  if (!source.width || !target.width) return;
+  const ghost = node.cloneNode(true);
+  if (!(ghost instanceof HTMLElement)) return;
+  ghost.classList.add('ae-fly-ghost');
+  ghost.removeAttribute('id');
+  Object.assign(ghost.style, {
+    left: source.left + 'px', top: source.top + 'px', width: source.width + 'px', height: source.height + 'px'
+  });
+  document.body.appendChild(ghost);
+  const dx = target.left + target.width / 2 - (source.left + source.width / 2);
+  const dy = target.top + target.height / 2 - (source.top + source.height / 2);
+  const scale = target.width / source.width;
+  let landed = false;
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  const land = () => {
+    if (landed) return;
+    landed = true;
+    if (timer !== null) clearTimeout(timer);
+    ghost.remove();
+    dockDeck.classList.remove('is-bump');
+    void dockDeck.offsetWidth;
+    dockDeck.classList.add('is-bump');
+  };
+  if (ghost.animate && !reducedMotion.matches) {
+    const animation = ghost.animate([
+      { transform: 'translate(0, 0) rotate(0deg) scale(1)', opacity: 1, offset: 0 },
+      { transform: `translate(${dx * 0.04}px, -28px) rotate(5deg) scale(1.05)`, opacity: 1, offset: 0.18 },
+      { transform: `translate(${dx * 0.55}px, ${dy * 0.45 - 60}px) rotate(16deg) scale(${(1 + scale) / 2})`, opacity: 1, offset: 0.6 },
+      { transform: `translate(${dx}px, ${dy}px) rotate(0deg) scale(${scale})`, opacity: 0.9, offset: 1 }
+    ], { duration: FLY_MS, easing: 'cubic-bezier(.45, 0, .25, 1)', fill: 'both' });
+    animation.onfinish = land;
+    timer = setTimeout(land, FLY_MS + 200);
+  } else {
+    timer = setTimeout(land, 100);
+  }
 }
 
 // Nome della nemesi in testata: il blocco è largo al massimo quanto la sua colonna (testata.css .ae-phase max-width) e,

@@ -17,13 +17,18 @@ componenti. Ogni pezzo con stile ha il suo `.css` accanto (importato da `stili/i
   spazi, colonna del desktop `sizeColumn`, `sharedCardWidth` unica per i due turni (senza riserve: la zona 6 c'è sempre), `altezzaArea` (altezza
   dell'area delle carte senza lo spazio dell'alone), `spazioVicine()`).
 - La pesca del turno non è una finestra a parte: si fa nella schermata del mazzo dei turni (`schermate/mazzo-turni-pesca.ts`, `openDrawTurn`), vedi [schermate/README.md](../schermate/README.md).
-- `pesca-undo.ts` + `.css`: toccando il mazzo in alto si apre il banco "Pesca carta". Le carte mantengono la larghezza
-  della prima, inizialmente centrata, e scorrono in orizzontale con 16px di distanza; per ognuna si può scegliere Rimetti
-  nel mazzo, Metti in gioco o Scarta tramite icone SVG con etichette accessibili, affiancate e larghe quanto la carta.
-  La barra di scorrimento è sempre visibile, con spazio dedicato sotto i pulsanti; il gruppo occupa tutta la larghezza
-  della carta, mentre i singoli pulsanti e le icone sono ridotti. Alla chiusura le carte senza scelta tornano coperte in
-  cima e tutte le modifiche sono un solo passo di undo; "Annulla tutto" ripristina lo stato iniziale e lascia aperta la
-  finestra. Contiene anche Annulla sospeso e la conferma di uscita.
+- `pesca-undo.ts` + `.css`: toccando il mazzo in alto si apre il banco "Pesca carta", ancorato al bordo inferiore dello
+  schermo e adattato al contenuto senza ridimensionarlo. Mostra una carta alla volta, scorribile a destra e sinistra;
+  ogni nuova pesca porta automaticamente in vista la carta appena pescata. Quando tutte le carte sono state scelte, la
+  finestra si chiude da sola. I pallini di posizione sono piccoli (come quelli delle Specifiche in Preparazione: il
+  selezionato è bianco) e non c'è barra di scorrimento. Nell'intestazione la X è centrata e sotto "Mazzo nemesi" compare in corsivo il conteggio totale delle
+  carte rivelate.
+  Sopra la carta c'è Rimetti nel mazzo, dimensionato su icona e testo e sovrapposto alla carta per il 30% della sua
+  altezza, con sfondo scuro e alone; la carta occupa al massimo l'82% della larghezza per lasciare intravedere la
+  successiva. Sotto, Gioca e Scarta insieme occupano tutta la larghezza della carta.   una linea separa i pallini dal pulsante "Pesca carta" in fondo, con uguale spazio sopra e sotto. Le icone SVG dedicate sono `deck-return-top.svg`,
+  `deck-play.svg` e `deck-discard.svg`. Una carta rimessa nel mazzo vola alla pila in testata; alla chiusura le carte
+  senza scelta tornano coperte in cima e tutte le modifiche sono un solo passo di undo. Contiene anche
+  Annulla sospeso e la conferma di uscita.
 - `pulsante-principale.ts`: zona 7, l'unico pulsante e "Annulla modifiche"; disegnato dal coordinatore e dal carosello.
 - `ripristino.ts`: `restore`/`undo` lato interfaccia (animazioni ferme, finestre chiuse, carta da mostrare, `chiudiCreaMazzo`).
 - `scarti.ts` + `.css`: la pila degli scarti `#discard` (dalla più recente, tocco = carta grande in sola lettura).
@@ -39,7 +44,7 @@ componenti. Ogni pezzo con stile ha il suo `.css` accanto (importato da `stili/i
   conta i giri del mazzo dei turni (`turnOrder.round`), non i turni nemesi (`turn`, per le statistiche). `fitPhaseName` riduce il
   carattere del nome (da 18px, senza minimo) finché sta nella colonna: si ricalcola a ogni `render`, al `resize` e dopo
   `document.fonts.ready`; è la stessa funzione per la copia della testata nel mazzo dei turni.
-  Mazzo e scarti si toccano su 44×44. Il volo delle carte verso gli scarti è `flyToDiscard`.
+  Mazzo e scarti si toccano su 44×44. Il volo delle carte verso gli scarti è `flyToDiscard`; quello delle carte rimesse nel mazzo è `flyToDeck`.
 - **Barra dei turni:** `renderTurnTrack` disegna la **storia del giro** (`turnOrder.history`: turni giocati, turno in corso, carte
   del mazzo): anche più di 6 caselle (`--ae-seg-n`). Casella accesa 122px (pulsa una volta quando cambia giocatore); sotto, "Giocatore N",
   "Wild · N" o "Nemesi · Risolvi/Pesca"; nei turni passati la sigla (N, 1-4, W, 1/2). Le carte note hanno il colore tenue

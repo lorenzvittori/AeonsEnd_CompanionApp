@@ -19,20 +19,58 @@
   position: absolute; min-width: 0; min-height: 44px; padding: 0 18px; box-shadow: 0 6px 20px color-mix(in srgb, var(--ombra) 70%, transparent);
   animation: ae-pop .2s cubic-bezier(.2, 1.4, .4, 1) both;
 }
-.ae-deck-batch { width: min(720px, 100%); }
+.ae-deck-batch {
+  width: min(720px, 100%);
+  height: auto; overflow: auto;
+}
+.ae-modal-backdrop:has(> .ae-deck-batch) {
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 0 12px calc(12px + var(--ae-safe-bottom));
+}
+.ae-deck-batch > .ae-modal-header { align-items: center; }
+.ae-deck-batch .ae-modal-kind {
+  color: var(--ae-text-muted); font: italic 400 12px/16px var(--ae-font-ui);
+  letter-spacing: normal; text-transform: none;
+}
 .ae-deck-batch-bank {
-  display: flex; gap: 16px; align-content: start; box-sizing: border-box; width: 100%; max-height: min(58dvh, 560px);
-  padding-bottom: 14px; overflow-x: scroll; overflow-y: hidden; overscroll-behavior: contain;
-  scrollbar-color: var(--ae-text-muted) color-mix(in srgb, var(--ae-text-muted) 20%, transparent); scrollbar-width: thin;
+  display: flex; flex: 0 0 auto; align-items: center; gap: 16px; min-height: 0; box-sizing: border-box; width: 100%;
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
 }
-.ae-deck-batch-bank::-webkit-scrollbar { height: 8px; }
-.ae-deck-batch-bank::-webkit-scrollbar-track { background: color-mix(in srgb, var(--ae-text-muted) 20%, transparent); border-radius: 999px; }
-.ae-deck-batch-bank::-webkit-scrollbar-thumb { background: var(--ae-text-muted); border-radius: 999px; }
-.ae-deck-batch-card { display: flex; flex: 0 0 auto; min-width: 0; flex-direction: column; align-items: center; gap: 8px; }
+.ae-deck-batch-bank::-webkit-scrollbar { display: none; }
+.ae-deck-batch-card {
+  display: flex; flex: 0 0 auto; min-width: 0; flex-direction: column; align-items: center; gap: 8px; scroll-snap-align: center;
+}
 .ae-deck-batch-art { flex: 0 0 auto; transition: width var(--ae-duration-value) ease-out, height var(--ae-duration-value) ease-out; }
-.ae-deck-batch-actions { display: flex; width: 100%; justify-content: space-between; }
-.ae-deck-batch-action {
-  box-sizing: border-box; flex: 0 0 28%; min-width: 0; min-height: 44px; padding: 6px;
+.ae-deck-batch-return {
+  position: relative; z-index: 1; width: max-content; max-width: 100%; min-width: 0; min-height: 40px;
+  padding: 6px 10px; gap: 6px; font-size: clamp(11px, 3.5vw, 14px); line-height: 16px;
+  background: color-mix(in srgb, var(--ae-surface-raised) 55%, var(--ombra));
+  box-shadow: 0 4px 12px 4px color-mix(in srgb, var(--ombra) 80%, transparent);
 }
-.ae-deck-batch-action svg { display: block; width: 20px; height: 20px; }
-.ae-deck-batch-footer { flex: 0 0 auto; }
+.ae-deck-batch-icon {
+  display: block; width: 18px; height: 18px; flex: 0 0 auto; background-color: currentColor;
+  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: contain; mask-size: contain;
+}
+.ae-deck-batch-icon--return {
+  -webkit-mask-image: url('/Assets/ui/icons/deck-return-top.svg'); mask-image: url('/Assets/ui/icons/deck-return-top.svg');
+}
+.ae-deck-batch-icon--play {
+  -webkit-mask-image: url('/Assets/ui/icons/deck-play.svg'); mask-image: url('/Assets/ui/icons/deck-play.svg');
+}
+.ae-deck-batch-icon--discard {
+  -webkit-mask-image: url('/Assets/ui/icons/deck-discard.svg'); mask-image: url('/Assets/ui/icons/deck-discard.svg');
+}
+.ae-deck-batch-actions { display: flex; width: 100%; gap: 4px; }
+.ae-deck-batch-action {
+  box-sizing: border-box; flex: 1 1 0; min-width: 0; min-height: 44px; padding: 6px 4px; gap: 4px;
+  font-size: clamp(11px, 3.5vw, 14px); white-space: nowrap;
+}
+.ae-deck-batch-pagination { display: flex; flex: 0 0 auto; flex-wrap: wrap; justify-content: center; gap: 5px; }
+.ae-deck-batch-dot {
+  width: 6px; min-width: 6px; height: 6px; min-height: 6px; max-height: 6px; padding: 0;
+  border: 0; border-radius: 50%; background: var(--ae-border); transition: background-color .2s ease-out, transform .2s ease-out;
+}
+.ae-deck-batch-dot[aria-current='true'] { background: var(--ae-text); transform: scale(1.3); }
+.ae-deck-batch-footer { flex: 0 0 auto; padding-top: 16px; border-top: 1px solid var(--ae-border); }
