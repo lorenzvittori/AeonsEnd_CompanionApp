@@ -411,5 +411,15 @@ libraryTierGroup: (n: number) => `TIER ${n}`,
       desc: 'Empty nemesis deck and a minion in play: no draw, no victory while it lives' },
     lowLives: { name: 'Life almost at zero',
       desc: 'Nemesis and Gravehold at 3 life: remove 3 from the nemesis for Victory, from Gravehold for Defeat (Undo goes back)' }
-  }
+  },
+  exportGame: 'Export game',
+  exportGameHint: 'Copy this code to continue the game on another device.',
+  copyCode: 'Copy code',
+  codeCopied: 'Code copied',
+  importGame: 'Import game',
+  importGameHint: 'Paste the game code exported from the other device here.',
+  importGamePlaceholder: 'Game code…',
+  importGameConfirm: 'Import',
+  importGameInvalid: 'Invalid or incomplete code.',
+  importGameError: 'Unable to read game data.'
 };

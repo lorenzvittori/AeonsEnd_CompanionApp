@@ -17,6 +17,8 @@ componenti. Ogni pezzo con stile ha il suo `.css` accanto (importato da `stili/i
   spazi, colonna del desktop `sizeColumn`, `sharedCardWidth` unica per i due turni (senza riserve: la zona 6 c'è sempre), `altezzaArea` (altezza
   dell'area delle carte senza lo spazio dell'alone), `spazioVicine()`).
 - La pesca del turno non è una finestra a parte: si fa nella schermata del mazzo dei turni (`schermate/mazzo-turni-pesca.ts`, `openDrawTurn`), vedi [schermate/README.md](../schermate/README.md).
+- `qr-code.ts`: generazione offline di QR Code SVG (`creaQrSvgStringa`, usa `qrcode`) per il codice Base85 della partita.
+- `condividi-dialogo.ts` + `.css`: finestre "Esporta partita" (`openExportGame`) e "Importa partita" (`openImportGame`) con box per copia-incolla del codice Base85.
 - `pesca-undo.ts` + `.css`: toccando il mazzo in alto si apre il banco "Pesca carta", ancorato al bordo inferiore dello
   schermo e adattato al contenuto senza ridimensionarlo. Mostra una carta alla volta, scorribile a destra e sinistra;
   ogni nuova pesca porta automaticamente in vista la carta appena pescata. Quando tutte le carte sono state scelte, la

@@ -1,0 +1,27 @@
+/* condividi-dialogo.css: box del codice Base85 per Esporta/Importa partita.
+   Elementi creati da: condividi-dialogo.ts. Ordine: deve venire dopo dialoghi.css. Si importa da src/stili/indice.ts. */
+
+.ae-code-box {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--ae-border);
+  border-radius: 10px;
+  background: var(--ae-surface-raised);
+  color: var(--ae-text);
+  font: 500 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  word-break: break-all;
+  resize: none;
+}
+
+.ae-code-box:focus-visible {
+  outline: 2px solid var(--ae-focus);
+  outline-offset: 2px;
+}
+
+.ae-code-error {
+  margin: 8px 0 0;
+  color: var(--ae-danger);
+  font: 500 13px/1.4 var(--ae-font-ui);
+}

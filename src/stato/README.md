@@ -40,7 +40,7 @@ alla nemesi (`nemesisDamage`) e dati a Gravehold (`graveHeal`). Il passo Pesca s
 - La partita si salva da sola, con la cronologia dell'undo, **da "Partita iniziata"** (fine dello slider della Preparazione: `salvaInizioPartita()`
   la scrive al turno 0 e segna `gameSaved`); nella Preparazione `save()` non scrive niente e resta la partita salvata prima. Il formato ha `version` (`SAVE_VERSION`): un salvataggio
   di un'altra versione (oggi la 3) si cancella senza errori. Con un test in corso (`testRun`) `save()` non scrive niente.
-- Un campo nuovo della partita: va in snapshot, ripristino, salvataggio e undo (vedi `tipi/salvataggio.ts`).
+- Un campo nuovo della partita: va in snapshot, ripristino, salvataggio, undo (vedi `tipi/salvataggio.ts`) e nella codifica di condivisione (`regole/codice-partita.ts`, incrementando `CODEC_VERSION`).
 
 ## Da sapere prima di modificare
 - `npm run check` controlla che fuori da `stato/partita.ts` nessuno assegni un campo della partita (anche annidato), cambi

@@ -14,6 +14,7 @@ Importano direttamente i moduli di `src/` (al caricamento non toccano il DOM). P
 - `turno-nemesi.test.ts`: risoluzione, pesca, vittoria, fine del turno giocatori, statistiche, con le carte vere di `cards_nemesis.json`.
 - `vite.test.ts`: vite di Gravehold e della nemesi (valori iniziali, tetto, passi, Gravehold nei negativi, Sconfitta). `vite-scrub.test.ts`: scrubbing (partenza, passi da 30px, limiti).
 - `salvataggio.test.ts`: fotografia e ripristino, formati vecchi (con un salvataggio vero di main v228 in `tests/dati/`), versione, scrittura.
+- `codice-partita.test.ts`: codifica/decodifica Base85 della partita (`codificaPartita`, `decodificaPartita`), matematica combinatoria, rilevamento errori CRC-16 e QR Code SVG.
 - `versione.test.ts`: la composizione della versione (tag esatto, `-dev` con commit dopo il tag, `v0.4.0-dev` senza tag, `v0.4.?` senza git).
 - `fine-turno-nemesi.test.ts`: la fine del turno nemesi da tutte le strade: un minion portato a 0 dalla scheda (appena pescato, o con altre carte da pescare) estrae o no la carta turno come `risolviCarta`.
 - `pesca-turno.test.ts`: "Fine turno" (giocatori e nemesi) lascia il turno da pescare, `pescaCartaTurno` lo pesca (undo a parte), a fine giro il mazzo dei turni si mescola, i punti vita tolti alla nemesi e dati a Gravehold vanno alle statistiche del giocatore.

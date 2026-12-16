@@ -18,6 +18,7 @@ import './base.css';
 import '../ui/schermate/partita-misure.css';
 import '../ui/schermate/partita.css';
 import '../ui/componenti/dialoghi.css';
+import '../ui/componenti/condividi-dialogo.css';
 import '../ui/componenti/scarti.css';
 import '../ui/componenti/pesca-undo.css';
 import '../ui/componenti/barra-turni.css';

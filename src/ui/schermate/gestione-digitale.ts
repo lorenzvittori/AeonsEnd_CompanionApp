@@ -6,6 +6,8 @@
 // ui/componenti/flusso-*.ts. Usato da: ui/navigazione.ts.
 import { azzeraFlusso, MODULI_BLOCCATI, moduliDigitali } from '../../stato/flusso-nuova-partita.ts';
 import type { ModuliDigitali } from '../../tipi/nuova-partita.ts';
+import { openImportGame } from '../componenti/condividi-dialogo.ts';
+import { button } from '../componenti/dialoghi.ts';
 import { ICONA_CONTATORI_VITA, ICONA_MAZZO_NEMESI, ICONA_ORDINE_TURNI } from '../componenti/flusso-icone.ts';
 import { creaInterruttoreFlusso } from '../componenti/flusso-interruttore.ts';
 import { creaPulsantePrimario } from '../componenti/flusso-pulsante.ts';
@@ -60,9 +62,11 @@ export function gestioneDigitale(): HTMLElement {
   nota.append(el('hr', 'digital-note-linea'), el('p', '', T.digitalNoteNow), el('p', '', T.digitalNoteFuture));
   contenuto.append(creaTitoloFase(T.digitalTitle, T.digitalAsk), elenco, nota);
   const basso = el('div', 'gestione-digitale-basso');
+  const importa = button(T.importGame, 'secondary', () => openImportGame());
+  importa.classList.add('ae-button--full', 'gestione-digitale-importa');
   const continua = creaPulsantePrimario(T.continueLabel, () => vaiA('configurazione'));
   continua.id = 'gestione-digitale-continua';
-  basso.appendChild(continua);
+  basso.append(importa, continua);
   radice.append(testata.radice, contenuto, basso);
   startLayer.appendChild(radice);
   return radice;

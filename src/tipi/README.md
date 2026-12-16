@@ -19,7 +19,7 @@ Livello 0: non importa da niente (solo altri file di `tipi/`). Lo usano `regole/
 - Quando un dato cambia si cambia **prima il tipo** e si segue il compilatore (`tsc`). Ogni campo ha un commento di una
   riga; i valori ammessi sono unioni di stringhe.
 - Un campo nuovo di un salvataggio è **facoltativo** in `FotografiaLetta` (i salvataggi di prima non lo hanno): chi legge
-  (`regole/salvataggio.ts`) mette un valore di partenza. Si cambia `SAVE_VERSION` solo se i vecchi non si possono più leggere.
+  (`regole/salvataggio.ts`) mette un valore di partenza. Si cambia `SAVE_VERSION` solo se i vecchi non si possono più leggere. Ogni nuovo campo di `Impostazioni` o `Fotografia` va anche gestito in `regole/codice-partita.ts` incrementando `CODEC_VERSION` per non rompere la condivisione.
 - Altri tipi stanno vicino a chi li usa: `Catalogo` (`stato/catalogo.ts`), `Preferenze` (`stato/preferenze.ts`), gli elementi
   della pagina e lo stato dell'interfaccia (`ui/pagina.ts`), le opzioni delle funzioni delle regole.
 - Elementi del DOM: `byId(id, HTMLButtonElement)` (`ui/pagina.ts`) e `query()` / `queryAll()` (`ui/dom.ts`) controllano il tipo

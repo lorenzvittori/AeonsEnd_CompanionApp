@@ -407,7 +407,17 @@ libraryTierGroup: (n: number) => `TIER ${n}`,
       desc: 'Mazzo nemesi vuoto e un minion in gioco: niente pesca, niente vittoria finché vive' },
     lowLives: { name: 'Vite quasi a zero',
       desc: 'Nemesi e Gravehold a 3 di vita: togli 3 alla nemesi per la Vittoria, a Gravehold per la Sconfitta (Undo torna indietro)' }
-  }
+  },
+  exportGame: 'Esporta partita',
+  exportGameHint: 'Copia questo codice per continuare la partita su un altro dispositivo.',
+  copyCode: 'Copia codice',
+  codeCopied: 'Codice copiato',
+  importGame: 'Importa partita',
+  importGameHint: 'Incolla qui il codice della partita esportata dall\'altro dispositivo.',
+  importGamePlaceholder: 'Codice partita…',
+  importGameConfirm: 'Importa',
+  importGameInvalid: 'Codice non valido o incompleto.',
+  importGameError: 'Impossibile leggere i dati della partita.'
 };
 
 // La forma di un dizionario: ogni lingua ha tutte queste chiavi (le funzioni con gli stessi parametri)

@@ -35,6 +35,8 @@ l'ora come `now()`, gli uid come `newUid()`) e restituiscono il risultato, oppur
 - `vite.ts`: vite di Gravehold (`GRAVEHOLD_LIFE` = 30) e della nemesi (il campo `life` della scheda di nemeses.json: la legge `nemesisStartLife()` di `stato/partita.ts`, per uid),
   tetto, minimo (`lifeFloor`: 0 per la nemesi, nessuno per Gravehold), Vittoria a 0 della nemesi e Sconfitta a 0 o meno di Gravehold.
 - `salvataggio.ts`: fotografia (salvataggio e undo), ripristino anche dai formati vecchi, controllo di `SAVE_VERSION`.
+- `codice-partita-math.ts`: matematica combinatoria su `BigInt` (`ScrittoreHorner`/`LettoreHorner`, Combinadics, Lehmer Code, CRC-16, Base85 sicuro).
+- `codice-partita.ts`: codifica e decodifica compatta della partita (`Impostazioni` + `Fotografia`) in stringa Base85 (`codificaPartita`, `decodificaPartita`), con `CODEC_VERSION` e `CRC-16`. Provata in `tests/codice-partita.test.ts`.
 - `versione.ts`: la versione dell'app (`componiVersione`: ultimo tag `vX.Y.Z`, con `-dev` se ci sono commit dopo; es. `v0.4.2`, `v0.4.2-dev`; senza tag `v0.4.0-dev`; senza git `v0.4.?`).
   Non è una regola del gioco: è qui perché è una funzione pura e la usa `vite.config.ts` (test in `tests/versione.test.ts`).
 
@@ -68,3 +70,4 @@ l'ora come `now()`, gli uid come `newUid()`) e restituiscono il risultato, oppur
 - Le regole che modificano la partita ricevuta sono elencate in `MUTATING_RULES` (`tools/check-moduli.mjs`): se ne aggiungi una, aggiungila lì.
 - Prova con i dati veri: `tests/nuova-partita-mazzo.test.ts`, `mazzo-turni.test.ts`, `turno-nemesi.test.ts`, `vite.test.ts`, `salvataggio.test.ts`.
 - `restoreGame` (`salvataggio.ts`) riporta al passo Pesca una fotografia con `currentIndex` = lunghezza della coda e mazzo non vuoto; a mazzo vuoto (salvataggi vecchi) `currentIndex` torna sull'ultima carta. Provato da `tests/salvataggio.test.ts` e `tests/partita.test.ts` (Undo e ripresa).
+- **Condivisione (`codice-partita.ts`):** ogni aggiunta o modifica ai campi di `Impostazioni`/`Fotografia` o all'elenco di carte/nemesi/prodotti in `public/` deve aggiornare `codice-partita.ts` e incrementare `CODEC_VERSION` (mantenendo i decoder precedenti se serve retrocompatibilità). `tests/codice-partita.test.ts` verifica il round-trip.

@@ -7,7 +7,8 @@
 import * as Salv from '../regole/salvataggio.ts';
 import { parseJson } from '../regole/json.ts';
 import { preferenze } from './preferenze.ts';
-import type { SalvataggioValido, StatoPartita } from '../tipi/salvataggio.ts';
+import type { Impostazioni } from '../tipi/partita.ts';
+import type { Fotografia, SalvataggioValido, StatoPartita } from '../tipi/salvataggio.ts';
 
 // Partita salvata nel browser (localStorage).
 // lorenzvittori.github.io è lo stesso dominio per tutti i siti: la chiave è diversa da quella di AeonsEnd_APP
@@ -52,6 +53,17 @@ function scriviNelBrowser(partita: Readonly<StatoPartita>): void {
     localStorage.setItem(SAVE_KEY, JSON.stringify(Salv.buildSave(SAVE_VERSION, preferenze.settings, Salv.snapshotGame(partita), partita.undoStack)));
   } catch (err) {
     console.warn('Salvataggio non riuscito', err);
+  }
+}
+
+// Scrive una partita importata da codice (sovrascrive l'eventuale salvataggio precedente, senza undo)
+export function scriviSalvataggioImportato(settings: Impostazioni, state: Fotografia): void {
+  if (opzioniSalvataggio.noSave) return;
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(Salv.buildSave(SAVE_VERSION, settings, state, [])));
+    statoSalvataggio.gameSaved = true;
+  } catch (err) {
+    console.warn('Salvataggio importato non riuscito', err);
   }
 }
 

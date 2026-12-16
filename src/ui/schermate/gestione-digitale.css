@@ -37,8 +37,11 @@
 .digital-note p { margin: 0; font: 400 12px/19px var(--ae-font-ui); color: var(--flusso-testo-tenue); }
 .digital-note-linea { width: 69px; height: 1px; margin: 0 auto 16px; border: 0; background: var(--flusso-linea); }
 
-/* Area in basso: Continua; 16 px ai lati e 18 px sotto (più la zona sicura) */
-.gestione-digitale-basso { flex: 0 0 auto; width: min(100%, 480px); margin: 0 auto; padding: 8px 16px calc(18px + var(--ae-safe-bottom)); }
+/* Area in basso: Importa partita e Continua; 16 px ai lati e 18 px sotto (più la zona sicura) */
+.gestione-digitale-basso {
+  flex: 0 0 auto; display: flex; flex-direction: column; gap: 10px;
+  width: min(100%, 480px); margin: 0 auto; padding: 8px 16px calc(18px + var(--ae-safe-bottom));
+}
 
 /* Con la fase 1 aperta il resto della pagina iniziale (menu, Nuova partita di oggi, versione) non si vede */
 .start-screen.is-fase1 .start-box, .start-screen.is-fase1 .menu-sfondo, .start-screen.is-fase1 .start-version { display: none; }

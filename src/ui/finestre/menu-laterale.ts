@@ -13,6 +13,7 @@ import { el } from '../dom.ts';
 import { apriStatistiche, mostraFinePartita, ricominciaScenario, vaiAlMenuIniziale } from '../ridisegno.ts';
 import { animDone, buzz } from '../componenti/animazioni.ts';
 import { button, dialogShell, openModal } from '../componenti/dialoghi.ts';
+import { openExportGame } from '../componenti/condividi-dialogo.ts';
 import { openExitConfirm, openUndoFloat } from '../componenti/pesca-undo.ts';
 import { undo } from '../componenti/ripristino.ts';
 import { openDiscard } from '../componenti/scarti.ts';
@@ -83,7 +84,8 @@ export function openSideMenu(leave?: () => void): void {
   undoItem.disabled = partita.undoStack.length === 0 && ui.drafts.size === 0;
   const freccia = () => { const s = el('span', 'ae-side-arrow'); s.appendChild(iconaMenu('freccia', 14)); return s; };
   const statsOpen = riga(T.statsInProgress, () => { go(); apriStatistiche(); }, 'statistiche', freccia());
-  partitaVoci.push(undoItem, statsOpen);
+  const exportOpen = riga(T.exportGame, () => { go(); void openExportGame(); }, 'esporta', freccia());
+  partitaVoci.push(undoItem, statsOpen, exportOpen);
 
   // PERSONALIZZAZIONE: anteprime reali di sfondo, sfondo di Gravehold e dorso (nessun box attorno alla riga)
   const bgRow = el('div', 'ae-side-field ae-side-field--row');
