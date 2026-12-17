@@ -25,7 +25,7 @@ Importano direttamente i moduli di `src/` (al caricamento non toccano il DOM). P
 - `regolazioni.test.ts`: lettura pura del pannello Regolazioni e coerenza di `palette.css` (ogni ruolo punta a un colore base).
 - `testi.test.ts`: dizionari it/en con le stesse chiavi, nessun valore vuoto, funzioni per 0/1/2, testi di `index.html`.
 - `lingua.test.ts`: preferenza della lingua (lingua del browser al primo avvio, scelta salvata).
-- `dati-json.test.ts`: i veri `public/*.json` rispettano i tipi e `dati/controllo.ts` (se `import-db.py` produce dati sbagliati, lo dice).
+- `dati-json.test.ts`: i veri `public/*.json` rispettano i tipi e `dati/controllo.ts` (se `import-db.py` produce dati sbagliati, lo dice), e tutte le immagini (carte, miniature, `nemesis-art.json`, `Assets/ui/`) e gli `uid` citati nei JSON esistono (salvo gli orfani noti).
 - `moduli.test.ts`: i moduli si importano senza effetti, le regole sono pure, niente `.js` in `src/`, ogni file ha l'intestazione.
 - `dati/`: file di prova (salvataggi veri). `tsconfig.json`: configurazione dei test.
 

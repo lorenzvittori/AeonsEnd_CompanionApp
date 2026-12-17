@@ -2,7 +2,7 @@
 // DataBase (tools/import-db.py) produce dati sbagliati, questo test lo dice con l'id della carta o il nome della nemesi.
 // Più qualche dato sbagliato fatto a mano, per vedere che il controllo lo trova e lo descrive.
 import { describe, it, expect } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkCards, checkDeckSetup, checkMechanics, checkNemesisArt, checkNemeses, checkProducts, checkSchedeMaghi,
   checkSchedeNemesi, checkSupplyCards, checkTreasureCards } from '../src/dati/controllo.ts';
@@ -10,6 +10,17 @@ import { isRecord, parseJson } from '../src/regole/json.ts';
 
 const ROOT = join(import.meta.dirname, '..');
 const file = (name: string): unknown => parseJson(readFileSync(join(ROOT, 'public', name), 'utf8'));
+const exists = (path: string): boolean => existsSync(join(ROOT, 'public', path));
+
+function listFiles(dir: string, ext: string): string[] {
+  const out: string[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...listFiles(full, ext));
+    else if (entry.name.endsWith(ext)) out.push(full);
+  }
+  return out;
+}
 
 // La tabella dei rinomini delle meccaniche (tools/import-db.py, RINOMINI_MECCANICHE): nome del DataBase -> nome nell'app
 const RINOMINI = new Map<string, string>([...(/RINOMINI_MECCANICHE = \{([^}]*)\}/.exec(readFileSync(join(ROOT, 'tools', 'import-db.py'), 'utf8'))?.[1] ?? '')
@@ -44,6 +55,83 @@ describe('JSON veri di public/', () => {
     expect(setup.battles.map(b => b.battle)).toEqual([1, 2, 3, 4]);
     const art = checkNemesisArt(file('Assets/nemesis/nemesis-art.json'));
     expect(art.problems).toEqual([]);
+  });
+
+  it('cards_nemesis.json: ogni immagine, miniatura (thumbs/) ed eventuale retro esiste in public/', () => {
+    const cards = checkCards(file('cards_nemesis.json')).value;
+    const missing: string[] = [];
+    for (const c of cards) {
+      if (!c.image.startsWith('Data/Nemesis/')) missing.push(`${c.id}: image fuori Data/Nemesis/: ${c.image}`);
+      const thumb = `thumbs/${c.image.slice(5)}`;
+      if (!exists(c.image)) missing.push(`${c.id}: ${c.image}`);
+      if (!exists(thumb)) missing.push(`${c.id}: ${thumb}`);
+      if (c.back) {
+        if (!c.back.startsWith('Data/Nemesis/')) missing.push(`${c.id}: back fuori Data/Nemesis/: ${c.back}`);
+        const backThumb = `thumbs/${c.back.slice(5)}`;
+        if (!exists(c.back)) missing.push(`${c.id}: ${c.back}`);
+        if (!exists(backThumb)) missing.push(`${c.id}: ${backThumb}`);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it('Assets/nemesis/nemesis-art.json: ogni immagine (card, portrait, back) esiste in public/', () => {
+    const art = checkNemesisArt(file('Assets/nemesis/nemesis-art.json')).value;
+    const entries = Object.entries(art);
+    expect(entries.length).toBeGreaterThan(0);
+    const missing: string[] = [];
+    for (const [name, a] of entries) {
+      for (const p of [a.card, a.portrait, a.back]) {
+        if (p && !exists(p)) missing.push(`${name}: ${p}`);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it('Assets/ui/ e risorse statiche: CSS, HTML, manifest, dorsi, carte e token dei turni, sfondi', () => {
+    const missing: string[] = [];
+    const check = (label: string, path: string): void => {
+      if (!exists(path)) missing.push(`${label}: ${path}`);
+    };
+
+    for (const css of listFiles(join(ROOT, 'src'), '.css')) {
+      const text = readFileSync(css, 'utf8');
+      for (const m of text.matchAll(/url\(['"]?(\/Assets\/[^'")?]+)['"]?\)/g)) {
+        check(css, m[1].slice(1));
+      }
+    }
+    for (const rel of ['index.html', 'public/manifest.webmanifest']) {
+      const text = readFileSync(join(ROOT, rel), 'utf8');
+      for (const m of text.matchAll(/["']\/?(Assets\/[^"'?]+)(?:\?[^"']*)?["']/g)) {
+        check(rel, m[1]);
+      }
+    }
+
+    const pagina = readFileSync(join(ROOT, 'src/ui/pagina.ts'), 'utf8');
+    check('CARD_BACKS logo', 'Assets/ui/decor/card-back-logo.webp');
+    check('CARD_BACKS logo thumb', 'Assets/ui/backs/logo-thumb.webp');
+    for (const m of pagina.matchAll(/'([a-zA-Z0-9]+):([a-z0-9-]+)'/g)) {
+      check(`CARD_BACKS ${m[1]}`, `Assets/ui/backs/${m[2]}.webp`);
+      check(`CARD_BACKS ${m[1]} thumb`, `Assets/ui/backs/${m[2]}-thumb.webp`);
+    }
+
+    const vite = readFileSync(join(ROOT, 'src/ui/componenti/vite.ts'), 'utf8');
+    for (const m of vite.matchAll(/'(Assets\/ui\/gravehold\/[^']+)'/g)) {
+      check('GRAVEHOLD_BGS', m[1]);
+    }
+    const bgFiles = readdirSync(join(ROOT, 'public/Assets/ui/decor')).filter(f => /^battle-bg.*\.webp$/.test(f));
+    expect(bgFiles.length).toBeGreaterThan(0);
+
+    for (const c of ['p1', 'p2', 'p3', 'p4', 'p12', 'p34', 'nemesis', 'wild', 'back']) {
+      check(`turn-card ${c}`, `Assets/ui/turn-cards/${c}.webp`);
+    }
+    for (const t of ['p1', 'p2', 'p3', 'p4', 'N']) {
+      check(`turn-token ${t}`, `Assets/ui/turn-tokens/${t}.webp`);
+    }
+    for (const n of [1, 2, 3, 4]) {
+      check(`players-${n}`, `Assets/ui/icons/players-${n}.png`);
+    }
+    expect(missing).toEqual([]);
   });
 
   it('coerenza tra i file: nemesi delle carte Specific, prodotti di carte e nemesi, battaglie', () => {
@@ -100,7 +188,6 @@ describe('dati sbagliati', () => {
 // Scheda Nemesis della Biblioteca: nemeses.json e mages.json (non letti all'avvio). Ogni voce ha tutti i campi, gli uid sono
 // unici, ogni percorso di immagine trova il suo file in public/ (0 mancanti), le immagini ci sono solo per le wave della collezione
 describe('nemeses.json e mages.json', () => {
-  const exists = (path: string): boolean => existsSync(join(ROOT, 'public', path));
   const IMMAGINI = new Set(['image', 'imageBack', 'portrait', 'thumb', 'thumbBack', 'portraitThumb']);
   // tutti i percorsi non null di una voce (a qualsiasi profondità)
   const percorsi = (v: unknown): string[] => {
@@ -145,11 +232,56 @@ describe('nemeses.json e mages.json', () => {
 
   it('le carte delle nemesi sono collegate per uid a cards_nemesis.json, con la stessa immagine', () => {
     const per = new Map(checkCards(file('cards_nemesis.json')).value.map(c => [c.uid, c]));
-    nemesi.value.filter(n => [1, 2, 4, 5].includes(wave(n.boxCode))).forEach(n => n.cards.forEach(c => {
+    nemesi.value.forEach(n => n.cards.forEach(c => {
       const a = per.get(c.uid);
       expect(a, `${n.name}: carta ${c.uid} non è in cards_nemesis.json`).toBeDefined();
       expect(c.image, `${n.name}: ${c.name}`).toBe(a?.image);
     }));
+  });
+
+  it('ogni uid citato in nemeses.json e mages.json (carte, mano/mazzo iniziale e segni nei testi) esiste nei dati dell\'app', () => {
+    const known = new Set<string>(carte.map(c => c.uid));
+    for (const n of nemesi.value) {
+      known.add(n.uid);
+      for (const p of [n.mat, ...n.mats, ...n.tokens]) {
+        if (p?.uid) known.add(p.uid);
+      }
+    }
+    for (const m of maghi.value) {
+      known.add(m.uid);
+      for (const p of [m.mat, ...m.uniqueBreaches, ...m.tokens, ...m.cards]) {
+        if (p?.uid) known.add(p.uid);
+      }
+    }
+    // Orfani noti e documentati in src/dati/README.md (carte base comuni e 3 carte uniche assenti dal DataBase)
+    const ORFANI_NOTI = new Set([
+      "Aeon's End (Core Box)|page:Crystal (Aeon's End)",
+      "Aeon's End (Core Box)|page:Spark (Aeon's End)",
+      'War Eternal|page:Crystal (War Eternal)',
+      'War Eternal|page:Spark (War Eternal)',
+      'The New Age|page:Crystal (The New Age)',
+      'The New Age|page:Spark',
+      'Outcasts|page:Crystal',
+      'Outcasts|page:Spark',
+      'Outcasts|page:Entwined Amethyst',
+      "The Ancients|page:Mazra's Studies",
+      'Into The Wild|page:Rip, Help!'
+    ]);
+    const missing: string[] = [];
+    const checkUid = (who: string, where: string, uid: string | null): void => {
+      if (uid && !known.has(uid) && !ORFANI_NOTI.has(uid)) missing.push(`${who} (${where}): ${uid}`);
+    };
+    const tagRe = /\{(carta|token|mat):([^}]+)\}/g;
+    for (const n of nemesi.value) {
+      for (const c of n.cards) checkUid(n.name, 'cards', c.uid);
+      for (const m of JSON.stringify(n).matchAll(tagRe)) checkUid(n.name, m[1], m[2]);
+    }
+    for (const m of maghi.value) {
+      for (const c of m.startingHand) checkUid(m.name, 'startingHand', c.uid);
+      for (const c of m.startingDeck) checkUid(m.name, 'startingDeck', c.uid);
+      for (const t of JSON.stringify(m).matchAll(tagRe)) checkUid(m.name, t[1], t[2]);
+    }
+    expect(missing).toEqual([]);
   });
 
   it('i segni {carta:}, {token:}, {mat:} e il grassetto sono nei testi (nessun codice della wiki)', () => {
@@ -191,7 +323,6 @@ describe('nemeses.json e mages.json', () => {
 // Biblioteca: cards_supply.json e cards_treasure.json non si leggono all'avvio (le leggerà la biblioteca), ma sono
 // controllati come le altre carte: ogni campo, i tipi, il costo numerico e le immagini che esistono davvero
 describe('carte della biblioteca (supply e tesori)', () => {
-  const exists = (path: string): boolean => existsSync(join(ROOT, 'public', path));
   const products = checkProducts(file('products.json')).value;
 
   it('cards_supply.json: Gem, Relic o Spell, costo numerico, immagine e miniatura che esistono', () => {

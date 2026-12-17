@@ -232,13 +232,12 @@ libraryTierGroup: (n: number) => `TIER ${n}`,
   cardBack: 'Dorso delle carte',
   cardBackChosen: (name: string) => `Dorso: ${name}`,
   cardBacks: {
-    logo: "Logo Aeon's End", owlRed: 'Gufo rosso', lily: 'Giglio', plaid: 'Tartan', owlGold: 'Gufo oro',
+    logo: "Logo Aeon's End", owlRed: 'Gufo rosso', lily: 'Giglio', owlGold: 'Gufo oro',
     crystals: 'Cristalli viola', veins: 'Venature', mask: 'Maschera spezzata', demon: 'Demone', tentacles: 'Tentacoli',
-    ruins: 'Rovine', runeCircle: 'Cerchio di rune', runesRed: 'Rune rosse',
-    blueFlame: 'Fiamma blu', glassCrystal: 'Cristallo in vetrata', popCrystal: 'Cristallo pop', violetPortal: 'Portale viola',
-    blueCrystals: 'Cristalli azzurri', fireVortex: 'Vortice di fuoco', crackedStone: 'Pietra fessurata',
+    runeCircle: 'Cerchio di rune', runesRed: 'Rune rosse',
+    blueCrystals: 'Cristalli azzurri', fireVortex: 'Vortice di fuoco',
     gothicGlass: 'Vetrata gotica', watercolor: 'Acquerello', popArt: 'Pop art', minimal: 'Minimalista',
-    impressionist: 'Impressionista', geometric: 'Geometrico', ink: 'Inchiostro', organic: 'Organico', arcane: 'Diagramma arcano'
+    impressionist: 'Impressionista', geometric: 'Geometrico', ink: 'Inchiostro', organic: 'Organico'
   },
   selectAll: 'Seleziona tutto',
   deselectAll: 'Deseleziona tutto',

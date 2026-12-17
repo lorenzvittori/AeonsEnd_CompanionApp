@@ -35,7 +35,7 @@ componenti. Ogni pezzo con stile ha il suo `.css` accanto (importato da `stili/i
 - `ripristino.ts`: `restore`/`undo` lato interfaccia (animazioni ferme, finestre chiuse, carta da mostrare, `chiudiCreaMazzo`).
 - `scarti.ts` + `.css`: la pila degli scarti `#discard` (dalla più recente, tocco = carta grande in sola lettura).
 - `sfondi.ts`: sfondo dell'app (ogni `battle-bg*.webp` di `public/Assets/ui/decor/`, elenco letto da `vite.config.ts`: `BACKGROUNDS`, senza nomi), sfondo del box di Gravehold (`GRAVEHOLD_BGS`: Città o Torre) e dorso delle carte
-  (29, `CARD_BACKS` in `ui/pagina.ts`, `setCardBack`): pulsanti con anteprima usati dal menu laterale. Scelte nel browser, mai nell'undo.
+  (21, `CARD_BACKS` in `ui/pagina.ts`, `setCardBack`): pulsanti con anteprima usati dal menu laterale. Scelte nel browser, mai nell'undo.
 - `token-volo.ts`: le animazioni dei token (il potere da risolvere che pulsa e diventa grigio, i token della carta pescata che compaiono)
   su una copia del token messa sul `body`, sopra tutta la pagina (`avviaVolo`, `riallineaVoli`; fotogrammi in `componenti.css` e
   `schermate/turno-nemesi.css`): il carosello e la fascia piccola scorrono di lato e taglierebbero ciò che sborda.

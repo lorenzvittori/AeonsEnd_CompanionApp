@@ -236,13 +236,12 @@ libraryTierGroup: (n: number) => `TIER ${n}`,
   cardBack: 'Card back',
   cardBackChosen: (name: string) => `Back: ${name}`,
   cardBacks: {
-    logo: "Aeon's End logo", owlRed: 'Red owl', lily: 'Lily', plaid: 'Plaid', owlGold: 'Gold owl',
+    logo: "Aeon's End logo", owlRed: 'Red owl', lily: 'Lily', owlGold: 'Gold owl',
     crystals: 'Purple crystals', veins: 'Veins', mask: 'Broken mask', demon: 'Demon', tentacles: 'Tentacles',
-    ruins: 'Ruins', runeCircle: 'Rune circle', runesRed: 'Red runes',
-    blueFlame: 'Blue flame', glassCrystal: 'Stained-glass crystal', popCrystal: 'Pop crystal', violetPortal: 'Violet portal',
-    blueCrystals: 'Blue crystals', fireVortex: 'Fire vortex', crackedStone: 'Cracked stone',
+    runeCircle: 'Rune circle', runesRed: 'Red runes',
+    blueCrystals: 'Blue crystals', fireVortex: 'Fire vortex',
     gothicGlass: 'Gothic glass', watercolor: 'Watercolor', popArt: 'Pop art', minimal: 'Minimalist',
-    impressionist: 'Impressionist', geometric: 'Geometric', ink: 'Ink', organic: 'Organic', arcane: 'Arcane diagram'
+    impressionist: 'Impressionist', geometric: 'Geometric', ink: 'Ink', organic: 'Organic'
   },
   selectAll: 'Select all',
   deselectAll: 'Deselect all',

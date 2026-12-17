@@ -216,12 +216,11 @@ export function avvio(): void {
 
   CARD_BACKS = [
     { id: 'logo', src: 'Assets/ui/decor/card-back-logo.webp', thumb: 'Assets/ui/backs/logo-thumb.webp' },
-    ...['owlRed:owl-red', 'owlGold:owl-gold', 'lily:lily', 'plaid:plaid', 'crystals:crystals', 'veins:veins', 'mask:mask',
-      'demon:demon', 'tentacles:tentacles', 'ruins:ruins', 'runeCircle:rune-circle', 'runesRed:runes-red',
-      'blueFlame:blue-flame', 'glassCrystal:glass-crystal', 'popCrystal:pop-crystal', 'violetPortal:violet-portal',
-      'blueCrystals:blue-crystals', 'fireVortex:fire-vortex', 'crackedStone:cracked-stone', 'gothicGlass:gothic-glass',
+    ...['owlRed:owl-red', 'owlGold:owl-gold', 'lily:lily', 'crystals:crystals', 'veins:veins', 'mask:mask',
+      'demon:demon', 'tentacles:tentacles', 'runeCircle:rune-circle', 'runesRed:runes-red',
+      'blueCrystals:blue-crystals', 'fireVortex:fire-vortex', 'gothicGlass:gothic-glass',
       'watercolor:watercolor', 'popArt:pop-art', 'minimal:minimal', 'impressionist:impressionist', 'geometric:geometric',
-      'ink:ink', 'organic:organic', 'arcane:arcane']
+      'ink:ink', 'organic:organic']
       .map(s => { const [id, file] = s.split(':'); return { id, src: `Assets/ui/backs/${file}.webp`, thumb: `Assets/ui/backs/${file}-thumb.webp` }; })
   ];
 
