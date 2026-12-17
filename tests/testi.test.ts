@@ -74,6 +74,13 @@ describe('dizionari dei testi', () => {
       expect(testo, percorso).not.toMatch(italiano);
     }
   });
+
+  it.each(LINGUE)('(%s) nessun carattere corrotto (mojibake UTF-8/Latin-1)', lingua => {
+    const mojibake = /[\u0080-\u009f]|[ÂÃ]|â€|âˆ’/;
+    for (const { percorso, testo } of testiDi(DIZIONARI[lingua], 'T', 2)) {
+      expect(testo, percorso).not.toMatch(mojibake);
+    }
+  });
 });
 
 describe('testi fissi di index.html', () => {
